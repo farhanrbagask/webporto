@@ -1,26 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- lang="id" memberi tahu browser, Google, dan pembaca layar bahwa isinya Bahasa Indonesia -->
+<html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Farhan Rizqullah Bagaskara | Software Engineer</title>
-  <meta name="description" content="Portfolio of Farhan Rizqullah Bagaskara, an Informatics Engineering graduate focused on software engineering, data analytics, and AI-driven solutions.">
-  
-  <meta property="og:title" content="Farhan Rizqullah Bagaskara | Software Engineer">
-  <meta property="og:description" content="Portfolio of Farhan Rizqullah Bagaskara, focused on software engineering, data analytics, and AI-driven solutions.">
-  <meta property="og:type" content="website">
-  
-  <link rel="icon" href="images/Logo-FRB.jpg" type="image/x-icon">
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <meta name="description" content="Porto Farhan Rizqullah Bagaskara, lulusan Teknik Informatika yang berfokus pada rekayasa perangkat lunak, analisis data, dan solusi berbasis AI.">
 
+  <meta property="og:title" content="Farhan Rizqullah Bagaskara | Software Engineer">
+  <meta property="og:description" content="Rekayasa perangkat lunak, analisis data, dan solusi berbasis AI.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://farhanrbagask.github.io/webporto/">
+
+  <!-- Path relatif (tanpa "/" di depan), karena situsnya berada di /webporto/ -->
+  <link rel="icon" href="assets/img/logo/frb.webp" type="image/webp">
+
+  <!-- Data terstruktur: membantu Google mengenali halaman ini sebagai profil seseorang -->
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org/",
+    "@context": "https://schema.org",
     "@type": "Person",
     "name": "Farhan Rizqullah Bagaskara",
     "jobTitle": "Software Engineer",
@@ -31,534 +29,276 @@
     ]
   }
   </script>
-
 </head>
 <body>
 
-  <!-- HEADER -->
-  <header>
-    <div class="container nav-container">
-      <a href="#" class="logo">Farhan Portfolio.</a>
-      <nav class="nav-links" aria-label="Main Navigation">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#honors">Honors</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle mobile menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-        </button>
-      </div>
-    </div>
-    <nav class="mobile-nav" id="mobileNav">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#honors">Honors</a>
-      <a href="#contact">Contact</a>
-      <button class="btn btn-secondary" id="mobileThemeToggle" style="width: 100%; margin-top: 10px;">Toggle Theme</button>
-    </nav>
+  <!-- Tautan pertama untuk pengguna keyboard. Di Tahap 3 hanya terlihat saat difokus. -->
+  <a class="lompat" href="#isi">Langsung ke isi</a>
+
+  <header class="kepala">
+    <a class="merek" href="#">
+      <img src="assets/img/logo/frb.webp" alt="FRB, kembali ke atas" width="40" height="40">
+    </a>
+    <!-- Tombol tema ditambahkan di Tahap 3 -->
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <h1>Building Software.<br>Analyzing Data.<br>Solving Real Problems.</h1>
-          <p class="hero-lead">Hi, I'm Farhan Rizqullah Bagaskara, an Informatics Engineering graduate focused on software engineering, data analytics, and AI-driven solutions.</p>
-          <div class="hero-ctas">
-            <a href="#projects" class="btn btn-primary">View My Projects</a>
-            <a href="#" id="downloadCv" class="btn btn-secondary">Download CV</a>
-          </div>
-          <div class="hero-socials">
-            <a href="https://github.com/farhanrbagask" target="_blank" rel="noopener">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-              GitHub
-            </a>
-            <a href="https://www.linkedin.com/in/farhan-rizqullah-bagaskara" target="_blank" rel="noopener">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-              LinkedIn
-            </a>
-            <a href="mailto:farhanbagask@gmail.com">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              Email
-            </a>
-          </div>
-        </div>
-        <div class="hero-image">
-          <img src="images/fotoProfilSaya.jpeg" alt="Farhan Rizqullah Bagaskara">
-        </div>
-      </div>
+  <main id="isi">
+
+    <!-- ===== PROFIL ===== -->
+    <section class="profil">
+      <img class="profil-foto" src="assets/img/profil.webp" alt="Foto Farhan Rizqullah Bagaskara" width="144" height="144">
+      <h1>Farhan Rizqullah Bagaskara</h1>
+      <ul class="profil-tautan">
+        <li><a href="https://github.com/farhanrbagask" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/farhan-rizqullah-bagaskara" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:farhanbagask@gmail.com">Email</a></li>
+      </ul>
+      <p class="catatan">halo, salam kenal!</p>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="reveal">
-      <div class="container">
-        <h2>About Me</h2>
-        <div class="about-grid">
-          <div class="about-text">
-            <p>I am a fresh graduate in Informatics Engineering from Universitas Muhammadiyah Gresik with a concentration in Software Engineering.</p>
-            <p>I have experience building end-to-end web applications, designing relational database schemas, and training Deep Learning models for data-driven research. I enjoy the process of turning complex problems into scalable software solutions.</p>
-            <p>Outside of writing code, I have served as the President of the Informatics Student Association. This experience shaped my ability to manage teams, coordinate projects, and communicate effectively across different roles.</p>
-          </div>
-          <div class="quick-stats">
-            <div class="stat-item">
-              <div class="stat-num" data-target="3.66">0.00</div>
-              <div class="stat-label">GPA (Out of 4.00)</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-num" data-target="3">0</div>
-              <div class="stat-label">Areas of Expertise</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-num" data-target="5">0</div>
-              <div class="stat-label">Technical Projects</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-num">100%</div>
-              <div class="stat-label">Continuous Learner</div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <section class="perkenalan" aria-label="Perkenalan">
+      <p><strong>Software Engineer</strong> dari <strong>Gresik, Indonesia</strong>.</p>
+      <p>Saya lulusan Teknik Informatika <strong>Universitas Muhammadiyah Gresik</strong> dengan konsentrasi Rekayasa Perangkat Lunak. Saya membangun aplikasi web dari awal sampai jadi, merancang basis data relasional, dan melatih model deep learning untuk riset berbasis data.</p>
+      <p>Saya menikmati proses mengubah masalah yang rumit menjadi perangkat lunak yang bisa terus dikembangkan.</p>
+      <p>Di luar menulis kode, saya pernah menjadi <strong>Ketua Umum Himpunan Mahasiswa Teknik Informatika</strong>. Di sana saya belajar memimpin tim, mengoordinasikan program, dan berkomunikasi dengan banyak pihak.</p>
+      <p><a class="tombol" href="CV.pdf" download>Unduh CV</a></p>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience" class="reveal">
-      <div class="container">
-        <h2>Work Experience</h2>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-header">
-              <div class="timeline-logo-placeholder"><img src="images/LOGOOOO.jpeg" alt="Satlantas Polres Gresik"></div>
-              <div>
-                <h3 class="timeline-role" style="margin-bottom: 0;">Staff Unit Kamsel</h3>
-                <div class="timeline-org" style="margin-bottom: 0;">Satlantas Polres Gresik</div>
-              </div>
-            </div>
-            <span class="timeline-date">2024 — Now.</span>
-            <p class="timeline-desc">Managed Android Enterprise MDM for centralized device provisioning, application management, security policies, user access, and device compliance across 16 Polsek. Supported digital communication and social media operations through content planning, copywriting, visual production, and daily performance reporting.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-header">
-              <div class="timeline-logo-placeholder"><img src="images/SISILOGO.jpg" alt="PT. Sinergi Informatika Semen Indonesia"></div>
-              <div>
-                <h3 class="timeline-role" style="margin-bottom: 0;">Commercial Account Intern</h3>
-                <div class="timeline-org" style="margin-bottom: 0;">PT. Sinergi Informatika Semen Indonesia </div>
-              </div>
-            </div>
-            <span class="timeline-date">Jan 2020 — March 2020.</span>
-            <p class="timeline-desc">Supported commercial and digital marketing activities through social media management, web content creation, and promotional materials. Gained practical exposure to business processes, customer communication, and enterprise technology solutions, including basic SAP ERP concepts.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-header">
-              <div class="timeline-logo-placeholder"><img src="images/SIGLOGO.png" alt="Semen Indonesia Group"></div>
-              <div>
-                <h3 class="timeline-role" style="margin-bottom: 0;">Unit Of ICT Services Intern</h3>
-                <div class="timeline-org" style="margin-bottom: 0;">PT Semen Indonesia (Persero) Tbk.</div>
-              </div>
-            </div>
-            <span class="timeline-date">Okt 2019 — Des 2019.</span>
-            <p class="timeline-desc">Provided IT support for end users, including hardware and software troubleshooting, printer support, and basic network monitoring. Assisted the ICT Services team in maintaining IT operations and resolving day-to-day technical issues across the Main Office.</p>
-          </div>
-        </div>
+    <!-- ===== PROYEK =====
+         Sementara ditulis langsung di HTML agar isinya mudah dikoreksi.
+         Di Tahap 4 daftar ini dibuat otomatis dari projects.js. -->
+    <section id="proyek">
+      <h2>Proyek yang saya kerjakan</h2>
+      <ul class="daftar-proyek">
+
+        <li>
+          <article>
+            <img src="assets/img/comment-analyzer/dashboard.webp" alt="Dashboard Media Comment Insight Analyzer dengan grafik distribusi sentimen" width="1600" height="756">
+            <h3>Media Comment Insight Analyzer</h3>
+            <p>Platform analitik komentar Instagram dan TikTok untuk memantau dan mengevaluasi komunikasi publik Satlantas Polres Gresik.</p>
+            <p>TypeScript, JavaScript, Python, PostgreSQL, BERT</p>
+            <p><a href="https://github.com/farhanrbagask/media-comment-insight-analyzer" target="_blank" rel="noopener">Lihat kode di GitHub</a></p>
+          </article>
+        </li>
+
+        <li>
+          <article>
+            <!-- loading="lazy": gambar baru diunduh saat pengunjung mendekatinya -->
+            <img src="assets/img/cnn-xception/uji-gambar.webp" alt="Halaman uji gambar yang menampilkan hasil deteksi AI Generated" width="1600" height="765" loading="lazy">
+            <h3>Deteksi Gambar Buatan AI dengan CNN Xception</h3>
+            <p>Aplikasi web deep learning yang menilai apakah sebuah gambar asli atau dihasilkan oleh kecerdasan buatan.</p>
+            <p>Laravel, PHP, Python, CNN (Xception), NumPy, Pandas, Scikit-learn</p>
+            <p><a href="https://github.com/farhanrbagask/cnn-xception-detection-image-generated-by-ai" target="_blank" rel="noopener">Lihat kode di GitHub</a></p>
+          </article>
+        </li>
+
+        <li>
+          <article>
+            <img src="assets/img/pusaka/beranda.webp" alt="Beranda situs Pusaka Himatif" width="1600" height="755" loading="lazy">
+            <h3>Pusaka, Pusat Alat Tulis Kantor HIMATIF</h3>
+            <p>Situs badan usaha HIMATIF untuk layanan alat tulis, cetak, dan fotokopi, lengkap dengan kalkulator harga dan artikel.</p>
+            <p>PHP Native, MySQL, JavaScript, HTML, CSS</p>
+            <p><a href="https://github.com/farhanrbagask/web-pusaka" target="_blank" rel="noopener">Lihat kode di GitHub</a></p>
+          </article>
+        </li>
+
+        <li>
+          <article>
+            <img src="assets/img/wma/dashboard.webp" alt="Dashboard peramalan penjualan kopi dengan grafik tren" width="1600" height="757" loading="lazy">
+            <h3>Peramalan Penjualan Kedai Kopi</h3>
+            <p>Memprediksi penjualan dengan metode Weighted Moving Average, mengukur akurasinya dengan MAPE, dan mengekspor hasilnya ke Excel.</p>
+            <p>Laravel, PHP, MySQL, JavaScript</p>
+            <p><a href="https://github.com/farhanrbagask/weighted-moving-average-forecasting" target="_blank" rel="noopener">Lihat kode di GitHub</a></p>
+          </article>
+        </li>
+
+        <li>
+          <article>
+            <img src="assets/img/naive-bayes/dashboard.webp" alt="Dashboard sistem prediksi kerusakan laptop" width="1600" height="761" loading="lazy">
+            <h3>Prediksi Kerusakan Laptop</h3>
+            <p>Memperkirakan jenis kerusakan laptop dari gejalanya dengan algoritma Naive Bayes, termasuk rincian perhitungan probabilitasnya.</p>
+            <p>Laravel, MySQL, JavaScript</p>
+            <p><a href="https://github.com/farhanrbagask/prediksi-kerusakan-laptop" target="_blank" rel="noopener">Lihat kode di GitHub</a></p>
+          </article>
+        </li>
+
+        <li>
+          <article>
+            <img src="assets/img/mdm/monitor.webp" alt="Halaman pemantauan perangkat Android di AirDroid Business" width="1600" height="736" loading="lazy">
+            <h3>Pengelolaan Perangkat Android (MDM)</h3>
+            <p>Mengelola perangkat Android di 16 Polsek secara terpusat: konfigurasi, kebijakan keamanan, aplikasi, dan pemantauan status.</p>
+            <p>AirDroid Business</p>
+          </article>
+        </li>
+
+      </ul>
     </section>
 
-    <!-- SKILLS -->
-    <section id="skills" class="reveal">
-      <div class="container">
-        <h2>Technical Skills</h2>
-        <div id="technicalSkillsList"></div>
-      </div>
+    <!-- ===== PUBLIKASI ===== -->
+    <section id="publikasi">
+      <h2>Publikasi</h2>
+      <article class="publikasi">
+        <img src="assets/img/publikasi-jati.webp" alt="Halaman pertama artikel di jurnal JATI" width="794" height="596" loading="lazy">
+        <h3>Perancangan Sistem Integrasi Data Pelanggaran Lalu Lintas Berbasis Web dengan Metode Waterfall di Pos Satlantas pada Kawasan Tertib Lalu Lintas Polres Gresik</h3>
+        <p>Farhan Rizqullah Bagaskara dan Umi Chotijah. JATI (Jurnal Mahasiswa Teknik Informatika), Vol. 9 No. 1, Februari 2025.</p>
+        <p><a href="https://garuda.kemdiktisaintek.go.id/documents/detail/4704357" target="_blank" rel="noopener">Baca di Garuda</a></p>
+      </article>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="reveal">
-      <div class="container">
+    <!-- ===== PENGALAMAN =====
+         <details> adalah elemen buka-tutup bawaan HTML: berfungsi tanpa JavaScript
+         dan otomatis bisa dipakai lewat keyboard. <ol> karena urutannya bermakna. -->
+    <section id="pengalaman">
+      <h2>Pengalaman kerja</h2>
+      <ol class="linimasa">
 
-        <!-- ① Featured Projects -->
-        <h2>Featured Projects</h2>
-        <div class="projects-grid" style="margin-bottom: 6rem;">
-
-
-        <!-- Project 0 -->
-          <div class="project-card lb-trigger" data-id="1" style="cursor: pointer;">
-            <div class="pc-slideshow" id="slideshow-1">
-              <div class="pc-slide active">
-                <img src="images/CommentAnalyzer/1.png" alt="Traffic System - Main View">
-                <div class="pc-slide-caption">Main dashboard </div>
-              </div>
-              <div class="pc-slide">
-                <img src="images/CommentAnalyzer/2.png" alt="Traffic System - Login">
-                <div class="pc-slide-caption"></div>
-              </div>
-              <!-- <button class="pc-slide-btn prev" aria-label="Previous slide">&#8249;</button>
-              <button class="pc-slide-btn next" aria-label="Next slide">&#8250;</button> -->
-              <div class="pc-slide-dots"></div>
-            </div>
-            <div class="pc-content">
-              <span class="pc-category">Sentiment Analysis - SATLANTAS POLRES GRESIK</span>
-              <h3>Media Comment Insight Analyzer</h3>
-              <p class="pc-desc">Platform analitik komentar media sosial untuk mendukung monitoring dan evaluasi komunikasi publik Satlantas Polres Gresik.</p>
-              <span class="pc-tech">JavaScript &bull; PostgreSQL &bull; Python &bull; TypeScript &bull; Python &bull; BERT</span>
-              <div class="pc-view-btn">
-                <span>View Details</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </div>
-            </div>
-          </div>
-          <!-- Project 1 -->
-          <div class="project-card lb-trigger" data-id="2" style="cursor: pointer;">
-            <div class="pc-slideshow" id="slideshow-1">
-              <div class="pc-slide active">
-                <img src="images/web-pusaka/landing-Pages.png" alt="Traffic System - Main View">
-                <div class="pc-slide-caption">Main dashboard </div>
-              </div>
-              <div class="pc-slide">
-                <img src="images/web-pusaka/landing-Pages.png" alt="Traffic System - Login">
-                <div class="pc-slide-caption"></div>
-              </div>
-              <!-- <button class="pc-slide-btn prev" aria-label="Previous slide">&#8249;</button>
-              <button class="pc-slide-btn next" aria-label="Next slide">&#8250;</button> -->
-              <div class="pc-slide-dots"></div>
-            </div>
-            <div class="pc-content">
-              <span class="pc-category">Main Platform - HIMATIF UMG</span>
-              <h3>Pusaka - Pusat Alat Tulis Kantor HIMATIF</h3>
-              <p class="pc-desc">Website ini merupakan media informasi badan usaha HIMATIF yang menyediakan layanan alat tulis kantor (ATK), printing, fotokopi, percetakan, dan kebutuhan administrasi lainnya. Website ini hadir untuk memudahkan mahasiswa dan masyarakat memperoleh layanan secara cepat, praktis, dan efisien.</p>
-              <span class="pc-tech">PHP Native &bull; MySQL &bull; Javascript &bull; HTML/CSS</span>
-              <div class="pc-view-btn">
-                <span>View Details</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 2 -->
-          <div class="project-card lb-trigger" data-id="3" style="cursor: pointer;">
-            <div class="pc-slideshow" id="slideshow-2">
-              <div class="pc-slide active">
-                <img src="images/cnn-xception-detection/dashboard-pages.png" alt="K-Means Clustering">
-                <div class="pc-slide-caption">Machine Learning - Deep Learning</div>
-              </div>
-              <!-- <button class="pc-slide-btn prev" aria-label="Previous slide">&#8249;</button>
-              <button class="pc-slide-btn next" aria-label="Next slide">&#8250;</button> -->
-              <div class="pc-slide-dots"></div>
-            </div>
-            <div class="pc-content">
-              <span class="pc-category">Deep Learning CNN Xception - Web Application</span>
-              <h3>CNN Xception for AI Generated Image Detection
-              </h3>
-              <p class="pc-desc">Project ini merupakan implementasi Deep Learning berbasis Convolutional Neural Network (CNN) untuk mendeteksi apakah sebuah gambar merupakan gambar asli atau gambar yang dihasilkan oleh Artificial Intelligence.</p>
-              <span class="pc-tech">Laravel &bull; PHP &bull; Python &bull; CNN (Xception) &bull; Numpy &bull; Scikit-learn Pandas &bull;</span>
-              <div class="pc-view-btn">
-                <span>View Details</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 3 -->
-          <div class="project-card lb-trigger" data-id="4" style="cursor: pointer;">
-            <div class="pc-slideshow" id="slideshow-3">
-              <div class="pc-slide active">
-                <img src="images/weighted-moving-averages/login-pages.png" alt="MDM System">
-                <div class="pc-slide-caption">Forecasting - Web Application</div>
-              </div>
-              <!-- <button class="pc-slide-btn prev" aria-label="Previous slide">&#8249;</button>
-              <button class="pc-slide-btn next" aria-label="Next slide">&#8250;</button> -->
-              <div class="pc-slide-dots"></div>
-            </div>
-            <div class="pc-content">
-              <span class="pc-category">Forecasting - Web Application</span>
-              <h3>Sistem Forecasting Penjualan Kopi -  Kedai Kopi</h3>
-              <p class="pc-desc">Aplikasi web untuk memprediksi penjualan menggunakan metode Weighted Moving Average (WMA).
-                                Project ini dibangun dengan Laravel dan dilengkapi fitur pengelolaan data penjualan, perhitungan prediksi, evaluasi akurasi menggunakan MAPE (Mean Absolute Percentage Error), serta export hasil ke Excel.</p>
-              <span class="pc-tech">Laravel &bull; MySQL &bull; PHP</span>
-              <div class="pc-view-btn">
-                <span>View Details</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 4 -->
-          <div class="project-card lb-trigger" data-id="5" style="cursor: pointer;">
-            <div class="pc-slideshow" id="slideshow-4">
-              <div class="pc-slide active">
-                <img src="images/prediksi-kerusakan-laptop/login-pages.png" alt="Pusaka Main Content">
-                <div class="pc-slide-caption">Data Mining - Web Application</div>
-              </div>
-              <div class="pc-slide">
-                <img src="images/weighted-moving-averages/landing-pages.png" alt="Pusaka Landing Page">
-                <div class="pc-slide-caption">Data Mining - Web Application</div>
-              </div>
-              <!-- <button class="pc-slide-btn prev" aria-label="Previous slide">&#8249;</button>
-              <button class="pc-slide-btn next" aria-label="Next slide">&#8250;</button> -->
-              <div class="pc-slide-dots"></div>
-            </div>
-            <div class="pc-content">
-              <span class="pc-category">Data Mining - Web Application</span>
-              <h3>Prediksi Kerusakan Laptop - Naive Bayes</h3>
-              <p class="pc-desc">Aplikasi web untuk melakukan prediksi kerusakan laptop menggunakan algoritma Naive Bayes berdasarkan data gejala atau kondisi perangkat. 
-                Aplikasi ini dibangun menggunakan Laravel sebagai framework pengembangan web dan MySQL sebagai database. Sistem menyediakan pengelolaan data latih, data uji, proses perhitungan Naive Bayes, hasil prediksi, serta detail perhitungan probabilitas yang digunakan dalam menentukan jenis kerusakan laptop.</p>
-              <span class="pc-tech">Laravel &bull; JavaScript &bull; MySQL</span>
-              <div class="pc-view-btn">
-                <span>View Details</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </div>
-            </div>
-          </div>
-          <!-- Project 5 -->
-          <div class="project-card lb-trigger" data-id="6" style="cursor: pointer;">
-            <div class="pc-slideshow" id="slideshow-5">
-              <div class="pc-slide active">
-                <img src="images/mdm/mdm2.png" alt="Pusaka Main Content">
-                <div class="pc-slide-caption">Main platform — structured data display &amp; navigation</div>
-              </div>
-              <div class="pc-slide">
-                <img src="images/mdm/mdm1.png" alt="Pusaka Landing Page">
-                <div class="pc-slide-caption">Mobile Device Management System</div>
-              </div>
-              <!-- <button class="pc-slide-btn prev" aria-label="Previous slide">&#8249;</button>
-              <button class="pc-slide-btn next" aria-label="Next slide">&#8250;</button> -->
-              <div class="pc-slide-dots"></div>
-            </div>
-            <div class="pc-content">
-              <span class="pc-category">SaaS (Software as a Service)</span>
-              <h3>Mobile Device Management System</h3>
-              <p class="pc-desc">Conversion-focused landing page and main content interface with multi-level navigation and structured data display.</p>
-              <span class="pc-tech">Airdroid</span>
-              <div class="pc-view-btn">
-                <span>View Details</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- ② Research & Publications -->
-        <h2>Research &amp; Publications</h2>
-        <div class="featured-project">
-          <div class="fp-image">
-            <img src="images/sipalu.png" alt="AI Generated Image Detection">
-          </div>
-          <div class="fp-content">
-            <h3>Perancangan Sistem Integrasi Data Pelanggaran Lalu Lintas Berbasis Web Dengan Metode Waterfall Di Pos Satlantas Pada Kawasan Tertib Lalu Lintas Polres Gresik
-
-</h3>
-            <p class="fp-desc">JATI (Jurnal Mahasiswa Teknik Informatika).</p>
-            <div class="fp-tech">
-              <span>Jurnal Ilmiah</span>
-              <span>Sistem Informasi</span>
-              <span>Waterfall</span>
-            </div>
-            <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-              <button class="btn btn-secondary lb-trigger" data-id="0">View Details</button>
-              <a href="https://garuda.kemdiktisaintek.go.id/documents/detail/4704357" class="btn btn-primary" target="_blank" rel="noopener" id="pubLink0">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                View Publication
-              </a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- EDUCATION & ORGANIZATION (Merged) -->
-    <section id="education" class="reveal">
-      <div class="container">
-        <!-- Education Sub-section -->
-        <div class="edu-section-header">
-          <h2>Education &amp; Organization</h2>
-        </div>
-        
-        <div class="edu-tabs">
-          <button class="edu-tab-btn active" data-tab="education">Education</button>
-          <button class="edu-tab-btn" data-tab="organization">Organization</button>
-        </div>
-
-        <!-- Education Tab -->
-        <div class="edu-tab-content active" id="tab-education">
-          <div class="edu-grid">
-            <div class="edu-card">
-              <div class="edu-logo">
-                <img src="images/image.png" alt="Universitas Muhammadiyah Gresik Logo">
-              </div>
-              <div class="edu-content">
-                <span class="edu-date">2021 — 2025</span>
-                <h3 class="edu-role">Bachelor of Informatics Engineering</h3>
-                <div class="edu-org">Universitas Muhammadiyah Gresik</div>
-                <p class="edu-desc"><strong>Concentration:</strong> Software Engineering<br><strong>GPA:</strong> 3.66 / 4.00<br><br>Mata Kuliah Relevan : Rekayasa Perangkat Lunak, Analisis dan Perancangan Sistem, Rekayasa Kebutuhan, Pemrograman Web, Pemrograman Berorientasi Objek, Pemrograman Terstruktur, Basis Data, Basis Data Lanjut, Manajemen Kualitas Perangkat Lunak.</p>
-              </div>
-            </div>
-            <div class="edu-card">
-              <div class="edu-logo">
-                <img src="images/SMKN1LMG.png" alt="SMKN 1 Lamongan Logo">
-              </div>
-              <div class="edu-content">
-                <span class="edu-date">2019 — 2021</span>
-                <h3 class="edu-role">Multimedia (Information &amp; Communication Technology)</h3>
-                <div class="edu-org">SMKN 1 Lamongan</div>
-                <p class="edu-desc">Built a foundation in digital technology, multimedia, and creative problem-solving, which sparked an interest in software engineering and interface design.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Organization Tab -->
-        <div class="edu-tab-content" id="tab-organization">
-          <div class="edu-grid">
-            <div class="edu-card">
-              <div class="edu-logo">
-                <div class="timeline-logo-placeholder"><img src="images/Logo-Himatif.png" alt="Himatif UMG"></div>
-              </div>
-              <div class="edu-content">
-                <span class="edu-date">2021 — 2024</span>
-                <h3 class="edu-role">Ketua Umum Himpunan Mahasiswa Teknik Informatika UMG</h3>
-                <div class="edu-org">Universitas Muhammadiyah Gresik</div>
-                <p class="edu-desc">Led the Informatics Student Association (HIMATIF) in planning, coordinating, and evaluating organizational initiatives aimed at supporting student development in both academic and non-academic areas. Responsible for managing organizational operations, aligning team objectives, and fostering collaboration across divisions to ensure the effective execution of programs and activities.
-                  During my tenure, I oversaw the implementation of 35 organizational programs, initiated the East Java Information Technology Week focused on Artificial Intelligence (AI), and led community engagement initiatives to promote digital literacy and technology awareness among high school students. These experiences strengthened my leadership, strategic planning, project management, communication, analytical thinking, and problem-solving capabilities.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- HONORS / PENGHARGAAN -->
-    <section id="honors" class="reveal">
-      <div class="container">
-        <h2>Honors &amp; Awards</h2>
-        <p class="text-muted" style="margin: -1.25rem 0 2.5rem; font-size: 0.9375rem;">Recognition received throughout academic and professional journey.</p>
-        <div class="honors-grid">
-
-          <!-- Award 1 -->
-          <div class="award-card">
-            <div class="award-photo">
-              <img src="images/Award.png" alt="Penerimaan Penghargaan 1">
-            </div>
-            <div class="award-meta">
-              <span class="award-category"></span>
-              <h3 class="award-title">DEDIKASI KEPADA POLRES GRESIK MEMBANTU PERSONIL SATLANTAS POLRES GRESIK DALAM OPERASI KETUPAT SEMERU 2026</h3>
-              <p class="award-desc">Received an appreciation award from Gresik Police for contributing to the implementation of Operation Ketupat Semeru 2026. Supported traffic management, public information dissemination, and operational activities within the Traffic Unit, while demonstrating responsibility, teamwork, and commitment to public service during the Eid holiday security operation.</p>
-              <div class="award-footer">
-                <div class="award-issuer">
-                  POLRES RESOR GRESIK
-                </div>
-                <span class="award-year"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="reveal">
-      <div class="container">
-        <div class="contact-grid">
-          <div class="contact-info">
-            <h2>Let's Build Something Useful.</h2>
-            <p class="text-muted" style="margin-bottom: 2rem;">Whether you're looking for a developer, discussing a project, or simply want to connect, feel free to reach out.</p>
-            
-            <ul class="contact-list">
-              <li>
-                <span class="cl-label">EMAIL</span>
-                <span class="cl-value"><a href="mailto:farhanbagask@gmail.com">farhanbagask@gmail.com</a></span>
-              </li>
-              <li>
-                <span class="cl-label">LINKEDIN</span>
-                <span class="cl-value"><a href="https://www.linkedin.com/in/farhan-rizqullah-bagaskara" target="_blank" rel="noopener">farhan-rizqullah-bagaskara</a></span>
-              </li>
-              <li>
-                <span class="cl-label">GITHUB</span>
-                <span class="cl-value"><a href="https://github.com/farhanrbagask" target="_blank" rel="noopener">github.com/farhanrbagask</a></span>
-              </li>
+        <li>
+          <img src="assets/img/logo/satlantas.webp" alt="" width="40" height="40">
+          <details open>
+            <summary>
+              <h3>Staf Unit Kamsel</h3>
+              <span>Satlantas Polres Gresik</span>
+              <span class="periode">2024 – sekarang</span>
+            </summary>
+            <ul>
+              <li>Mengelola MDM Android Enterprise untuk 16 Polsek: penyiapan perangkat, aplikasi, kebijakan keamanan, akses pengguna, dan kepatuhan perangkat.</li>
+              <li>Mendukung komunikasi digital dan media sosial, mulai dari perencanaan konten, penulisan naskah, dan produksi visual hingga laporan kinerja harian.</li>
             </ul>
-          </div>
-          
-          <div>
-            <form class="cform" id="contactForm" novalidate>
-              <div class="form-group">
-                <label for="cf-name">Name</label>
-                <input type="text" id="cf-name" name="from_name" placeholder="Farhan" required autocomplete="name">
-              </div>
-              <div class="form-group">
-                <label for="cf-email">Email</label>
-                <input type="email" id="cf-email" name="from_email" placeholder="Farhan@example.com" required autocomplete="email">
-              </div>
-              <div class="form-group">
-                <label for="cf-msg">Message</label>
-                <textarea id="cf-msg" name="message" rows="4" placeholder="Silahkan Masukan Pesan disini" required></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary" id="cfSubmit">Send Message</button>
-              <div class="form-msg" id="formMsg"></div>
-            </form>
-          </div>
-        </div>
-      </div>
+          </details>
+        </li>
+
+        <li>
+          <img src="assets/img/logo/sisi.webp" alt="" width="40" height="40">
+          <details>
+            <summary>
+              <h3>Magang Commercial Account</h3>
+              <span>PT Sinergi Informatika Semen Indonesia</span>
+              <span class="periode">Januari – Maret 2020</span>
+            </summary>
+            <ul>
+              <li>Mendukung kegiatan komersial dan pemasaran digital lewat pengelolaan media sosial, konten web, dan materi promosi.</li>
+              <li>Mengenal langsung proses bisnis, komunikasi dengan pelanggan, dan teknologi perusahaan, termasuk konsep dasar SAP ERP.</li>
+            </ul>
+          </details>
+        </li>
+
+        <li>
+          <img src="assets/img/logo/sig.webp" alt="" width="40" height="40">
+          <details>
+            <summary>
+              <h3>Magang Unit ICT Services</h3>
+              <span>PT Semen Indonesia (Persero) Tbk</span>
+              <span class="periode">Oktober – Desember 2019</span>
+            </summary>
+            <ul>
+              <li>Memberikan dukungan TI kepada pengguna: menangani masalah perangkat keras, perangkat lunak, dan printer, serta pemantauan jaringan dasar.</li>
+              <li>Membantu tim ICT Services menjaga operasional TI harian di kantor pusat.</li>
+            </ul>
+          </details>
+        </li>
+
+      </ol>
     </section>
+
+    <!-- ===== PENDIDIKAN & ORGANISASI ===== -->
+    <section id="pendidikan">
+      <h2>Pendidikan dan organisasi</h2>
+      <ol class="linimasa">
+
+        <li>
+          <img src="assets/img/logo/umg.webp" alt="" width="40" height="40">
+          <details>
+            <summary>
+              <h3>S1 Teknik Informatika</h3>
+              <span>Universitas Muhammadiyah Gresik</span>
+              <span class="periode">2021 – 2025</span>
+            </summary>
+            <p>Konsentrasi Rekayasa Perangkat Lunak, IPK 3,66 dari 4,00.</p>
+            <p>Mata kuliah relevan: Rekayasa Perangkat Lunak, Analisis dan Perancangan Sistem, Rekayasa Kebutuhan, Pemrograman Web, Pemrograman Berorientasi Objek, Pemrograman Terstruktur, Basis Data, Basis Data Lanjut, dan Manajemen Kualitas Perangkat Lunak.</p>
+          </details>
+        </li>
+
+        <li>
+          <img src="assets/img/logo/himatif.webp" alt="" width="40" height="40">
+          <details>
+            <summary>
+              <h3>Ketua Umum Himpunan Mahasiswa Teknik Informatika</h3>
+              <span>Universitas Muhammadiyah Gresik</span>
+              <span class="periode">Periode 2023/2024</span>
+            </summary>
+            <ul>
+              <li>Memimpin perencanaan, koordinasi, dan evaluasi organisasi, dengan 35 program kerja yang terlaksana.</li>
+              <li>Menggagas East Java Information Technology Week bertema kecerdasan buatan (AI).</li>
+              <li>Memimpin kegiatan pengabdian masyarakat untuk literasi digital siswa SMA.</li>
+            </ul>
+          </details>
+        </li>
+
+        <li>
+          <img src="assets/img/logo/smkn1.webp" alt="" width="40" height="40">
+          <details>
+            <summary>
+              <h3>Multimedia (Teknologi Informasi dan Komunikasi)</h3>
+              <span>SMKN 1 Lamongan</span>
+              <span class="periode">2018 – 2021</span>
+            </summary>
+            <p>Membangun dasar teknologi digital, multimedia, dan pemecahan masalah kreatif. Dari sinilah minat saya pada rekayasa perangkat lunak dan desain antarmuka berawal.</p>
+          </details>
+        </li>
+
+      </ol>
+    </section>
+
+    <!-- ===== KEAHLIAN =====
+         <dl> = daftar istilah: <dt> nama kelompok, <dd> isinya -->
+    <section id="keahlian">
+      <h2>Keahlian teknis</h2>
+      <dl class="keahlian">
+        <div>
+          <dt>Frontend dan backend</dt>
+          <dd>Laravel, PHP, JavaScript, TypeScript, HTML dan CSS, MySQL, REST API</dd>
+        </div>
+        <div>
+          <dt>Analisis data</dt>
+          <dd>Python, Pandas, NumPy, Matplotlib, Power BI, Excel</dd>
+        </div>
+        <div>
+          <dt>Machine learning dan AI</dt>
+          <dd>Deep learning (CNN), BERT, TensorFlow dan Keras, Scikit-learn, OpenCV</dd>
+        </div>
+        <div>
+          <dt>Alat kerja</dt>
+          <dd>Git dan GitHub, VS Code, Jupyter Notebook, XAMPP, Figma</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ===== PENGHARGAAN ===== -->
+    <section id="penghargaan">
+      <h2>Penghargaan</h2>
+      <article class="penghargaan">
+        <img src="assets/img/penghargaan-ketupat.webp" alt="Penyerahan piagam penghargaan oleh perwira Polres Gresik" width="1600" height="900" loading="lazy">
+        <h3>Penghargaan dedikasi dalam Operasi Ketupat Semeru 2026</h3>
+        <p>Diberikan oleh Polres Gresik atas bantuan kepada personel Satlantas selama pengamanan Idulfitri: pengelolaan lalu lintas, penyebaran informasi kepada masyarakat, dan kegiatan operasional.</p>
+      </article>
+    </section>
+
+    <!-- ===== KONTAK ===== -->
+    <section id="kontak">
+      <h2>Mari berkenalan</h2>
+      <p>Sedang mencari developer, ingin membahas proyek, atau sekadar menyapa? Kirim pesan lewat email atau LinkedIn.</p>
+      <!-- Tombol "Salin alamat" ditambahkan di Tahap 6 -->
+      <ul class="kontak-tautan">
+        <li><a href="mailto:farhanbagask@gmail.com">farhanbagask@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/farhan-rizqullah-bagaskara" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </section>
+
   </main>
 
-  <footer>
-    <div class="container">
-      <div class="footer-name">Farhan Rizqullah Bagaskara</div>
-      <div class="footer-tag">Software Engineer | Data & AI Enthusiast</div>
-      <div class="footer-links">
-        <a href="https://github.com/farhanrbagask" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/farhan-rizqullah-bagaskara" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:farhanbagask@gmail.com">Email</a>
-      </div>
-      <div class="copyright">
-        &copy; <span id="currentYear"></span> Farhan Rizqullah Bagaskara. All rights reserved.
-      </div>
-    </div>
+  <footer class="kaki">
+    <p>© 2026 Farhan Rizqullah Bagaskara</p>
   </footer>
 
-  <!-- LIGHTBOX MODAL -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
-    <button class="lb-close" id="lbClose" aria-label="Close modal">&times;</button>
-    <div class="lb-content">
-      <div class="lb-slideshow" id="lbSlideshow">
-        <div id="lbSlidesContainer"></div>
-        <button class="lb-slide-btn prev" id="lbPrevBtn" aria-label="Previous slide">&#8249;</button>
-        <button class="lb-slide-btn next" id="lbNextBtn" aria-label="Next slide">&#8250;</button>
-        <div class="pc-slide-dots" id="lbDotsContainer" style="bottom: 14px;"></div>
-      </div>
-      <div class="lb-body">
-        <span class="pc-category" id="lbCat"></span>
-        <h3 id="lbTitle" style="font-size: 1.5rem; margin: 0.5rem 0 1rem;"></h3>
-        <p id="lbDesc" class="text-muted" style="margin-bottom: 1.5rem; line-height: 1.6;"></p>
-        
-        <div style="margin-bottom: 2rem;">
-          <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem; color: var(--text);">Technologies</h4>
-          <div id="lbTech" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
-        </div>
-        
-        <div style="display: flex; gap: 1rem;">
-          <a href="#" id="lbGithub" class="btn btn-secondary" target="_blank" rel="noopener">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-            GitHub
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
 </body>
 </html>
