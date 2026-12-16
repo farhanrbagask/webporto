@@ -15,6 +15,25 @@
   <!-- Path relatif (tanpa "/" di depan), karena situsnya berada di /webporto/ -->
   <link rel="icon" href="assets/img/logo/frb.webp" type="image/webp">
 
+  <!-- Font: Inter untuk semua teks, Caveat hanya untuk catatan tulisan tangan -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400..700&display=swap">
+
+  <!-- Sengaja ditulis langsung di <head>: tema dipasang sebelum halaman digambar,
+       sehingga pengguna tema gelap tidak melihat kedipan putih. -->
+  <script>
+    (function () {
+      var tersimpan = null;
+      try { tersimpan = localStorage.getItem('tema'); } catch (e) {}
+      var sistemGelap = matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.tema = tersimpan || (sistemGelap ? 'gelap' : 'terang');
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <!-- defer: dijalankan setelah seluruh HTML selesai dibaca -->
+  <script src="script.js" defer></script>
+
   <!-- Data terstruktur: membantu Google mengenali halaman ini sebagai profil seseorang -->
   <script type="application/ld+json">
   {
@@ -32,14 +51,17 @@
 </head>
 <body>
 
-  <!-- Tautan pertama untuk pengguna keyboard. Di Tahap 3 hanya terlihat saat difokus. -->
+  <!-- Tautan pertama untuk pengguna keyboard. Hanya terlihat saat difokus (tekan Tab). -->
   <a class="lompat" href="#isi">Langsung ke isi</a>
 
   <header class="kepala">
     <a class="merek" href="#">
       <img src="assets/img/logo/frb.webp" alt="FRB, kembali ke atas" width="40" height="40">
     </a>
-    <!-- Tombol tema ditambahkan di Tahap 3 -->
+    <button class="kaca bulat" id="tombol-tema" type="button" aria-label="Ganti tema">
+      <svg class="ikon ikon-bulan" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="ikon ikon-matahari" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
   </header>
 
   <main id="isi">
@@ -49,11 +71,20 @@
       <img class="profil-foto" src="assets/img/profil.webp" alt="Foto Farhan Rizqullah Bagaskara" width="144" height="144">
       <h1>Farhan Rizqullah Bagaskara</h1>
       <ul class="profil-tautan">
-        <li><a href="https://github.com/farhanrbagask" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/farhan-rizqullah-bagaskara" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="mailto:farhanbagask@gmail.com">Email</a></li>
+        <li><a href="https://github.com/farhanrbagask" target="_blank" rel="noopener" class="kaca bulat" aria-label="GitHub">
+          <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.5V22"/></svg>
+        </a></li>
+        <li><a href="https://www.linkedin.com/in/farhan-rizqullah-bagaskara" target="_blank" rel="noopener" class="kaca bulat" aria-label="LinkedIn">
+          <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a></li>
+        <li><a href="mailto:farhanbagask@gmail.com" class="kaca bulat" aria-label="Email">
+          <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        </a></li>
       </ul>
-      <p class="catatan">halo, salam kenal!</p>
+      <p class="catatan">
+        <svg class="ikon" viewBox="0 0 48 48" aria-hidden="true"><path d="M44 36C28 42 12 34 12 8M4 17l8-10 9 9"/></svg>
+        halo, salam kenal!
+      </p>
     </section>
 
     <section class="perkenalan" aria-label="Perkenalan">
@@ -61,7 +92,7 @@
       <p>Saya lulusan Teknik Informatika <strong>Universitas Muhammadiyah Gresik</strong> dengan konsentrasi Rekayasa Perangkat Lunak. Saya membangun aplikasi web dari awal sampai jadi, merancang basis data relasional, dan melatih model deep learning untuk riset berbasis data.</p>
       <p>Saya menikmati proses mengubah masalah yang rumit menjadi perangkat lunak yang bisa terus dikembangkan.</p>
       <p>Di luar menulis kode, saya pernah menjadi <strong>Ketua Umum Himpunan Mahasiswa Teknik Informatika</strong>. Di sana saya belajar memimpin tim, mengoordinasikan program, dan berkomunikasi dengan banyak pihak.</p>
-      <p><a class="tombol" href="CV.pdf" download>Unduh CV</a></p>
+      <p><a class="kaca tombol" href="CV.pdf" download>Unduh CV</a></p>
     </section>
 
     <!-- ===== PROYEK =====
@@ -76,7 +107,7 @@
             <img src="assets/img/comment-analyzer/dashboard.webp" alt="Dashboard Media Comment Insight Analyzer dengan grafik distribusi sentimen" width="1600" height="756">
             <h3>Media Comment Insight Analyzer</h3>
             <p>Platform analitik komentar Instagram dan TikTok untuk memantau dan mengevaluasi komunikasi publik Satlantas Polres Gresik.</p>
-            <p>TypeScript, JavaScript, Python, PostgreSQL, BERT</p>
+            <p class="teknologi">TypeScript, JavaScript, Python, PostgreSQL, BERT</p>
             <p><a href="https://github.com/farhanrbagask/media-comment-insight-analyzer" target="_blank" rel="noopener">Lihat kode di GitHub</a></p>
           </article>
         </li>
@@ -87,7 +118,7 @@
             <img src="assets/img/cnn-xception/uji-gambar.webp" alt="Halaman uji gambar yang menampilkan hasil deteksi AI Generated" width="1600" height="765" loading="lazy">
             <h3>Deteksi Gambar Buatan AI dengan CNN Xception</h3>
             <p>Aplikasi web deep learning yang menilai apakah sebuah gambar asli atau dihasilkan oleh kecerdasan buatan.</p>
-            <p>Laravel, PHP, Python, CNN (Xception), NumPy, Pandas, Scikit-learn</p>
+            <p class="teknologi">Laravel, PHP, Python, CNN (Xception), NumPy, Pandas, Scikit-learn</p>
             <p><a href="https://github.com/farhanrbagask/cnn-xception-detection-image-generated-by-ai" target="_blank" rel="noopener">Lihat kode di GitHub</a></p>
           </article>
         </li>
@@ -97,7 +128,7 @@
             <img src="assets/img/pusaka/beranda.webp" alt="Beranda situs Pusaka Himatif" width="1600" height="755" loading="lazy">
             <h3>Pusaka, Pusat Alat Tulis Kantor HIMATIF</h3>
             <p>Situs badan usaha HIMATIF untuk layanan alat tulis, cetak, dan fotokopi, lengkap dengan kalkulator harga dan artikel.</p>
-            <p>PHP Native, MySQL, JavaScript, HTML, CSS</p>
+            <p class="teknologi">PHP Native, MySQL, JavaScript, HTML, CSS</p>
             <p><a href="https://github.com/farhanrbagask/web-pusaka" target="_blank" rel="noopener">Lihat kode di GitHub</a></p>
           </article>
         </li>
@@ -107,7 +138,7 @@
             <img src="assets/img/wma/dashboard.webp" alt="Dashboard peramalan penjualan kopi dengan grafik tren" width="1600" height="757" loading="lazy">
             <h3>Peramalan Penjualan Kedai Kopi</h3>
             <p>Memprediksi penjualan dengan metode Weighted Moving Average, mengukur akurasinya dengan MAPE, dan mengekspor hasilnya ke Excel.</p>
-            <p>Laravel, PHP, MySQL, JavaScript</p>
+            <p class="teknologi">Laravel, PHP, MySQL, JavaScript</p>
             <p><a href="https://github.com/farhanrbagask/weighted-moving-average-forecasting" target="_blank" rel="noopener">Lihat kode di GitHub</a></p>
           </article>
         </li>
@@ -117,7 +148,7 @@
             <img src="assets/img/naive-bayes/dashboard.webp" alt="Dashboard sistem prediksi kerusakan laptop" width="1600" height="761" loading="lazy">
             <h3>Prediksi Kerusakan Laptop</h3>
             <p>Memperkirakan jenis kerusakan laptop dari gejalanya dengan algoritma Naive Bayes, termasuk rincian perhitungan probabilitasnya.</p>
-            <p>Laravel, MySQL, JavaScript</p>
+            <p class="teknologi">Laravel, MySQL, JavaScript</p>
             <p><a href="https://github.com/farhanrbagask/prediksi-kerusakan-laptop" target="_blank" rel="noopener">Lihat kode di GitHub</a></p>
           </article>
         </li>
@@ -127,7 +158,7 @@
             <img src="assets/img/mdm/monitor.webp" alt="Halaman pemantauan perangkat Android di AirDroid Business" width="1600" height="736" loading="lazy">
             <h3>Pengelolaan Perangkat Android (MDM)</h3>
             <p>Mengelola perangkat Android di 16 Polsek secara terpusat: konfigurasi, kebijakan keamanan, aplikasi, dan pemantauan status.</p>
-            <p>AirDroid Business</p>
+            <p class="teknologi">AirDroid Business</p>
           </article>
         </li>
 
@@ -289,8 +320,8 @@
       <p>Sedang mencari developer, ingin membahas proyek, atau sekadar menyapa? Kirim pesan lewat email atau LinkedIn.</p>
       <!-- Tombol "Salin alamat" ditambahkan di Tahap 6 -->
       <ul class="kontak-tautan">
-        <li><a href="mailto:farhanbagask@gmail.com">farhanbagask@gmail.com</a></li>
-        <li><a href="https://www.linkedin.com/in/farhan-rizqullah-bagaskara" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a class="kaca tombol" href="mailto:farhanbagask@gmail.com">farhanbagask@gmail.com</a></li>
+        <li><a class="kaca tombol" href="https://www.linkedin.com/in/farhan-rizqullah-bagaskara" target="_blank" rel="noopener">LinkedIn</a></li>
       </ul>
     </section>
 
