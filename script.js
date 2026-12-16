@@ -29,3 +29,109 @@ sistemGelap.addEventListener('change', (e) => {
 });
 
 pasangTema(akar.dataset.tema);
+
+// ===== PROYEK =====
+// Datanya (PROYEK dan KATEGORI) berasal dari projects.js.
+const JUMLAH_AWAL = 3; // sisanya muncul setelah "Tampilkan semua" diklik
+
+const wadahFilter = document.getElementById('filter-proyek');
+const daftarProyek = document.getElementById('daftar-proyek');
+const templatKartu = document.getElementById('templat-kartu');
+const tombolSemua = document.getElementById('tampilkan-semua');
+const statusProyek = document.getElementById('status-proyek');
+
+// "State": dua nilai yang menentukan apa yang tampil.
+// Polanya selalu sama: ubah state, lalu panggil tampilkanProyek().
+let kategoriAktif = 'semua';
+let semuaTampil = false;
+
+const alamatGambar = (proyek, nama) => `assets/img/${proyek.slug}/${nama}.webp`;
+
+const proyekDalam = (kategori) =>
+  PROYEK.filter((p) => kategori === 'semua' || p.kategori === kategori);
+
+function buatKartu(proyek) {
+  const kartu = templatKartu.content.cloneNode(true);
+  const [sampul, keterangan] = proyek.slide[0];
+
+  const gambar = kartu.querySelector('img');
+  gambar.src = alamatGambar(proyek, sampul);
+  gambar.alt = keterangan;
+
+  // textContent memperlakukan isi sebagai teks biasa, jadi lebih aman daripada innerHTML
+  kartu.querySelector('h3').textContent = proyek.judul;
+  kartu.querySelector('.ringkasan').textContent = proyek.ringkasan;
+  kartu.querySelector('.teknologi').textContent = proyek.teknologi.join(', ');
+
+  const tautan = kartu.querySelector('.tautan-kode');
+  if (proyek.github) tautan.firstElementChild.href = proyek.github;
+  else tautan.remove();
+
+  return kartu;
+}
+
+function tampilkanProyek() {
+  const cocok = proyekDalam(kategoriAktif);
+  const tampil = semuaTampil ? cocok : cocok.slice(0, JUMLAH_AWAL);
+
+  daftarProyek.replaceChildren(...tampil.map(buatKartu));
+
+  tombolSemua.hidden = tampil.length === cocok.length;
+  tombolSemua.textContent = `Tampilkan semua (${cocok.length})`;
+  statusProyek.textContent = `Menampilkan ${tampil.length} dari ${cocok.length} proyek`;
+
+  for (const tombol of wadahFilter.children) {
+    tombol.setAttribute('aria-pressed', tombol.dataset.kategori === kategoriAktif);
+  }
+  geserPil();
+}
+
+// Beri tahu CSS letak dan lebar tombol aktif; CSS yang menganimasikan pilnya
+function geserPil() {
+  const aktif = wadahFilter.querySelector('[aria-pressed="true"]');
+  wadahFilter.style.setProperty('--x', `${aktif.offsetLeft}px`);
+  wadahFilter.style.setProperty('--lebar', `${aktif.offsetWidth}px`);
+}
+
+for (const { id, label } of KATEGORI) {
+  const tombol = document.createElement('button');
+  tombol.type = 'button';
+  tombol.dataset.kategori = id;
+
+  const jumlah = document.createElement('span');
+  jumlah.className = 'jumlah';
+  jumlah.textContent = proyekDalam(id).length;
+
+  tombol.append(label, ' ', jumlah);
+  wadahFilter.append(tombol);
+}
+
+// Satu listener di wadah untuk semua tombol ("event delegation")
+wadahFilter.addEventListener('click', (e) => {
+  const tombol = e.target.closest('button');
+  if (!tombol || tombol.dataset.kategori === kategoriAktif) return;
+  kategoriAktif = tombol.dataset.kategori;
+  semuaTampil = false;
+  tampilkanProyek();
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    daftarProyek.animate(
+      [{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }],
+      { duration: 200, easing: 'ease-out' },
+    );
+  }
+});
+
+tombolSemua.addEventListener('click', () => {
+  semuaTampil = true;
+  tampilkanProyek();
+  // Tombolnya baru saja hilang, jadi pindahkan fokus ke proyek pertama yang baru muncul
+  const pertamaBaru = daftarProyek.children[JUMLAH_AWAL].querySelector('h3');
+  pertamaBaru.tabIndex = -1;
+  pertamaBaru.focus({ preventScroll: true });
+});
+
+tampilkanProyek();
+
+// Lebar tombol berubah saat font selesai dimuat atau layar diputar
+new ResizeObserver(geserPil).observe(wadahFilter);

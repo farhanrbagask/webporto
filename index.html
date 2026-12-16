@@ -31,7 +31,8 @@
     })();
   </script>
   <link rel="stylesheet" href="style.css">
-  <!-- defer: dijalankan setelah seluruh HTML selesai dibaca -->
+  <!-- defer: dijalankan setelah seluruh HTML selesai dibaca, sesuai urutan di sini -->
+  <script src="projects.js" defer></script>
   <script src="script.js" defer></script>
 
   <!-- Data terstruktur: membantu Google mengenali halaman ini sebagai profil seseorang -->
@@ -96,74 +97,29 @@
     </section>
 
     <!-- ===== PROYEK =====
-         Sementara ditulis langsung di HTML agar isinya mudah dikoreksi.
-         Di Tahap 4 daftar ini dibuat otomatis dari projects.js. -->
+         Isinya dibuat oleh script.js dari data di projects.js. -->
     <section id="proyek">
       <h2>Proyek yang saya kerjakan</h2>
-      <ul class="daftar-proyek">
-
-        <li>
-          <article>
-            <img src="assets/img/comment-analyzer/dashboard.webp" alt="Dashboard Media Comment Insight Analyzer dengan grafik distribusi sentimen" width="1600" height="756">
-            <h3>Media Comment Insight Analyzer</h3>
-            <p>Platform analitik komentar Instagram dan TikTok untuk memantau dan mengevaluasi komunikasi publik Satlantas Polres Gresik.</p>
-            <p class="teknologi">TypeScript, JavaScript, Python, PostgreSQL, BERT</p>
-            <p><a href="https://github.com/farhanrbagask/media-comment-insight-analyzer" target="_blank" rel="noopener">Lihat kode di GitHub</a></p>
-          </article>
-        </li>
-
-        <li>
-          <article>
-            <!-- loading="lazy": gambar baru diunduh saat pengunjung mendekatinya -->
-            <img src="assets/img/cnn-xception/uji-gambar.webp" alt="Halaman uji gambar yang menampilkan hasil deteksi AI Generated" width="1600" height="765" loading="lazy">
-            <h3>Deteksi Gambar Buatan AI dengan CNN Xception</h3>
-            <p>Aplikasi web deep learning yang menilai apakah sebuah gambar asli atau dihasilkan oleh kecerdasan buatan.</p>
-            <p class="teknologi">Laravel, PHP, Python, CNN (Xception), NumPy, Pandas, Scikit-learn</p>
-            <p><a href="https://github.com/farhanrbagask/cnn-xception-detection-image-generated-by-ai" target="_blank" rel="noopener">Lihat kode di GitHub</a></p>
-          </article>
-        </li>
-
-        <li>
-          <article>
-            <img src="assets/img/pusaka/beranda.webp" alt="Beranda situs Pusaka Himatif" width="1600" height="755" loading="lazy">
-            <h3>Pusaka, Pusat Alat Tulis Kantor HIMATIF</h3>
-            <p>Situs badan usaha HIMATIF untuk layanan alat tulis, cetak, dan fotokopi, lengkap dengan kalkulator harga dan artikel.</p>
-            <p class="teknologi">PHP Native, MySQL, JavaScript, HTML, CSS</p>
-            <p><a href="https://github.com/farhanrbagask/web-pusaka" target="_blank" rel="noopener">Lihat kode di GitHub</a></p>
-          </article>
-        </li>
-
-        <li>
-          <article>
-            <img src="assets/img/wma/dashboard.webp" alt="Dashboard peramalan penjualan kopi dengan grafik tren" width="1600" height="757" loading="lazy">
-            <h3>Peramalan Penjualan Kedai Kopi</h3>
-            <p>Memprediksi penjualan dengan metode Weighted Moving Average, mengukur akurasinya dengan MAPE, dan mengekspor hasilnya ke Excel.</p>
-            <p class="teknologi">Laravel, PHP, MySQL, JavaScript</p>
-            <p><a href="https://github.com/farhanrbagask/weighted-moving-average-forecasting" target="_blank" rel="noopener">Lihat kode di GitHub</a></p>
-          </article>
-        </li>
-
-        <li>
-          <article>
-            <img src="assets/img/naive-bayes/dashboard.webp" alt="Dashboard sistem prediksi kerusakan laptop" width="1600" height="761" loading="lazy">
-            <h3>Prediksi Kerusakan Laptop</h3>
-            <p>Memperkirakan jenis kerusakan laptop dari gejalanya dengan algoritma Naive Bayes, termasuk rincian perhitungan probabilitasnya.</p>
-            <p class="teknologi">Laravel, MySQL, JavaScript</p>
-            <p><a href="https://github.com/farhanrbagask/prediksi-kerusakan-laptop" target="_blank" rel="noopener">Lihat kode di GitHub</a></p>
-          </article>
-        </li>
-
-        <li>
-          <article>
-            <img src="assets/img/mdm/monitor.webp" alt="Halaman pemantauan perangkat Android di AirDroid Business" width="1600" height="736" loading="lazy">
-            <h3>Pengelolaan Perangkat Android (MDM)</h3>
-            <p>Mengelola perangkat Android di 16 Polsek secara terpusat: konfigurasi, kebijakan keamanan, aplikasi, dan pemantauan status.</p>
-            <p class="teknologi">AirDroid Business</p>
-          </article>
-        </li>
-
-      </ul>
+      <div class="kaca filter" id="filter-proyek" role="group" aria-label="Kategori proyek"></div>
+      <ul class="daftar-proyek" id="daftar-proyek"></ul>
+      <button class="kaca tombol" id="tampilkan-semua" type="button" hidden></button>
+      <!-- Tidak terlihat; dibacakan pembaca layar setiap kali isinya berubah -->
+      <p class="khusus-pembaca-layar" id="status-proyek" aria-live="polite"></p>
+      <noscript><p>Aktifkan JavaScript untuk melihat daftar proyek, atau buka <a href="https://github.com/farhanrbagask">GitHub saya</a>.</p></noscript>
     </section>
+
+    <!-- Cetakan kartu. Isi <template> tidak tampil sampai disalin oleh JavaScript. -->
+    <template id="templat-kartu">
+      <li>
+        <article>
+          <img alt="" width="1600" height="756" loading="lazy">
+          <h3></h3>
+          <p class="ringkasan"></p>
+          <p class="teknologi"></p>
+          <p class="tautan-kode"><a target="_blank" rel="noopener">Lihat kode di GitHub</a></p>
+        </article>
+      </li>
+    </template>
 
     <!-- ===== PUBLIKASI ===== -->
     <section id="publikasi">

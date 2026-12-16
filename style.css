@@ -130,6 +130,18 @@ h3 { font-size: 1.0625rem; line-height: 1.4; font-weight: 600; }
   stroke-linejoin: round;
 }
 
+/* Atribut hidden harus menang atas display: inline-flex milik .tombol */
+[hidden] { display: none !important; }
+
+.khusus-pembaca-layar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* =====================================================================
    4. BAGIAN HALAMAN
    ===================================================================== */
@@ -188,7 +200,55 @@ h3 { font-size: 1.0625rem; line-height: 1.4; font-weight: 600; }
 .perkenalan strong { color: var(--teks); font-weight: 600; }
 .perkenalan .tombol { margin-top: .5rem; }
 
+/* Filter: --x dan --lebar diisi script.js sesuai tombol yang aktif */
+.filter {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  margin-bottom: 2rem;
+  padding: .25rem;
+  border-radius: 99px;
+  cursor: default;
+}
+.filter:active { scale: none; }
+.filter::before { /* pil yang bergeser di belakang tombol aktif */
+  content: "";
+  position: absolute;
+  top: .25rem;
+  bottom: .25rem;
+  left: 0;
+  width: var(--lebar, 0);
+  translate: var(--x, 0);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--teks) 10%, transparent);
+  transition: translate .35s cubic-bezier(.3, 1.2, .4, 1), width .35s cubic-bezier(.3, 1.2, .4, 1);
+}
+.filter button {
+  position: relative; /* supaya teksnya berada di atas pil */
+  min-height: 2.75rem;
+  padding: 0 clamp(.625rem, 3vw, 1rem);
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--teks-redup);
+  font: 500 .9375rem/1 Inter, system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--gerak);
+}
+.filter button:hover,
+.filter button[aria-pressed="true"] { color: var(--teks); }
+.filter button:focus-visible { border-radius: 99px; outline-offset: -2px; }
+.filter .jumlah { margin-left: .25rem; color: var(--teks-redup); font-size: .8125rem; }
+@media (max-width: 23.75rem) { /* HP sangat kecil */
+  .filter button { padding-inline: .5rem; font-size: .875rem; }
+  .filter .jumlah { display: none; }
+}
+
 .daftar-proyek { display: grid; gap: 3.5rem; }
+/* Ukuran screenshot sedikit berbeda-beda; samakan rasionya supaya rapi */
+.daftar-proyek img { aspect-ratio: 1600 / 756; object-fit: cover; object-position: top; }
+#tampilkan-semua { margin-top: 3rem; }
 .daftar-proyek img,
 .publikasi img,
 .penghargaan img {
@@ -294,5 +354,5 @@ details ul { display: grid; gap: .375rem; padding-left: 1.1rem; list-style: disc
   html { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  *, ::before, ::after { transition: none !important; }
 }
