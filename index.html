@@ -34,6 +34,7 @@
   <!-- defer: dijalankan setelah seluruh HTML selesai dibaca, sesuai urutan di sini -->
   <script src="projects.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="keahlian.js" defer></script>
 
   <!-- Data terstruktur: membantu Google mengenali halaman ini sebagai profil seseorang -->
   <script type="application/ld+json">
@@ -237,27 +238,67 @@
     </section>
 
     <!-- ===== KEAHLIAN =====
-         <dl> = daftar istilah: <dt> nama kelompok, <dd> isinya -->
+         Tanpa JavaScript, ini tampil sebagai daftar biasa. keahlian.js membacanya
+         lalu menyusunnya menjadi rasi bintang interaktif.
+         Menambah keahlian: cukup tambah <li>. Proyek yang memakainya dicari otomatis
+         dari "teknologi" di projects.js. Kalau namanya berbeda di sana, tulis slug
+         proyeknya di data-proyek. -->
     <section id="keahlian">
       <h2>Keahlian teknis</h2>
-      <dl class="keahlian">
-        <div>
-          <dt>Frontend dan backend</dt>
-          <dd>Laravel, PHP, JavaScript, TypeScript, HTML dan CSS, MySQL, REST API</dd>
+      <div class="rasi" id="rasi">
+        <div class="kelompok">
+          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>Frontend</h3>
+          <ul>
+            <li data-proyek="pusaka">HTML dan CSS</li>
+            <li data-proyek="comment-analyzer">JavaScript</li>
+            <li>TypeScript</li>
+            <li>React</li>
+          </ul>
         </div>
-        <div>
-          <dt>Analisis data</dt>
-          <dd>Python, Pandas, NumPy, Matplotlib, Power BI, Excel</dd>
+        <div class="kelompok">
+          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>Backend</h3>
+          <ul>
+            <li data-proyek="pusaka">PHP</li>
+            <li>Laravel</li>
+            <li>Express</li>
+            <li>FastAPI</li>
+            <li data-proyek="comment-analyzer">REST API</li>
+            <li>MySQL</li>
+            <li>PostgreSQL</li>
+          </ul>
         </div>
-        <div>
-          <dt>Machine learning dan AI</dt>
-          <dd>Deep learning (CNN), BERT, TensorFlow dan Keras, Scikit-learn, OpenCV</dd>
+        <div class="kelompok">
+          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/></svg>Analisis data</h3>
+          <ul>
+            <li>Python</li>
+            <li>Pandas</li>
+            <li data-proyek="cnn-xception">NumPy</li>
+            <li>Matplotlib</li>
+            <li>Power BI</li>
+            <li>Excel</li>
+          </ul>
         </div>
-        <div>
-          <dt>Alat kerja</dt>
-          <dd>Git dan GitHub, VS Code, Jupyter Notebook, XAMPP, Figma</dd>
+        <div class="kelompok">
+          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="m6.6 7.2 3.8 3.4M6.6 16.8l3.8-3.4M13.6 10.6l3.8-3.4M13.6 13.4l3.8 3.4"/></svg>Machine learning</h3>
+          <ul>
+            <li data-proyek="cnn-xception">Deep learning (CNN)</li>
+            <li data-proyek="comment-analyzer">BERT</li>
+            <li data-proyek="cnn-xception">TensorFlow dan Keras</li>
+            <li data-proyek="comment-analyzer">Scikit-learn</li>
+            <li>OpenCV</li>
+          </ul>
         </div>
-      </dl>
+        <div class="kelompok">
+          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9L3 18l3 3 5.8-5.8a4.5 4.5 0 0 0 5.9-5.9L15 12l-3-3z"/></svg>Alat kerja</h3>
+          <ul>
+            <li>Git dan GitHub</li>
+            <li data-proyek="pusaka">VS Code</li>
+            <li>Jupyter Notebook</li>
+            <li data-proyek="pusaka">XAMPP</li>
+            <li>Figma</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <!-- ===== PENGHARGAAN ===== -->

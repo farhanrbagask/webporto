@@ -316,9 +316,123 @@ details > :not(summary) { margin-top: 1rem; color: var(--teks-redup); font-size:
 details > p + p { margin-top: .5rem; }
 details ul { display: grid; gap: .375rem; padding-left: 1.1rem; list-style: disc; }
 
-.keahlian { display: grid; gap: 1.25rem; }
-.keahlian dt { font-weight: 600; }
-.keahlian dd { color: var(--teks-redup); }
+/* ----- Keahlian: bentuk dasar, dipakai kalau JavaScript tidak berjalan ----- */
+.kelompok { margin-bottom: 1.25rem; }
+.kelompok h3 { display: flex; align-items: center; gap: .5rem; }
+.kelompok ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; color: var(--teks-redup); }
+
+/* ----- Keahlian: rasi bintang. Kelas .hidup dipasang oleh keahlian.js,
+   yang juga menghitung letak setiap titik. ----- */
+.rasi.hidup {
+  position: relative;
+  /* Boleh lebih lebar dari kolom teks, tetapi tetap di tengah layar */
+  width: min(100vw - 3rem, 68rem);
+  left: 50%;
+  translate: -50%;
+}
+.hidup .kelompok { margin: 0; transition: opacity .3s ease; }
+.hidup .kelompok h3,
+.hidup .kelompok li,
+.rasi-inti {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+.hidup .kelompok ul { display: block; }
+
+.hidup .kelompok h3 {
+  z-index: 1;
+  flex-direction: column;
+  gap: .25rem;
+  font-size: .875rem;
+  white-space: nowrap;
+  /* Pinggiran sewarna latar, supaya teks tetap terbaca di atas garis */
+  text-shadow: 0 0 3px var(--latar), 0 0 3px var(--latar), 0 0 5px var(--latar), 0 0 5px var(--latar);
+}
+.hidup .kelompok h3 .ikon {
+  width: 3rem;
+  height: 3rem;
+  padding: .8rem;
+  border-radius: 50%;
+  background: var(--permukaan);
+  box-shadow: 0 0 0 1px var(--garis);
+  transition: background-color .3s, color .3s;
+}
+
+.bintang {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.25rem;
+  padding: 0 .75rem 0 .375rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--latar); /* menutupi garis orbit di belakang teks */
+  color: var(--teks-redup);
+  font: 500 .8125rem/1 Inter, system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--gerak), color var(--gerak);
+}
+/* Titiknya selalu di sisi yang menghadap pusat kelompok */
+.balik .bintang { flex-direction: row-reverse; padding: 0 .375rem 0 .75rem; }
+.bintang::before {
+  content: "";
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: currentColor;
+  transition: background-color var(--gerak);
+}
+.bintang:focus-visible { border-radius: 99px; }
+
+.rasi-garis { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.rasi-garis ellipse { fill: none; stroke: var(--garis); opacity: .55; }
+.rasi-garis line { stroke: var(--garis); transition: stroke .3s; }
+.rasi-garis circle { fill: var(--teks-redup); opacity: .6; }
+
+/* Kelompok yang menyala, lalu satu titik yang sedang dipilih */
+.hidup .kelompok.menyala h3 .ikon { background: var(--tautan); color: var(--latar); }
+.kelompok.menyala .bintang { color: var(--teks); }
+.kelompok.menyala .bintang::before { background: var(--tautan); }
+.rasi-garis line.menyala { stroke: var(--tautan); }
+.kelompok .bintang.terpilih { background: var(--tautan); color: var(--latar); }
+.kelompok .bintang.terpilih::before { background: var(--latar); }
+/* Yang lain baru meredup saat pengunjung sendiri yang memilih */
+.rasi.disentuh .kelompok:not(.menyala) { opacity: .45; }
+
+.rasi-inti { perspective: 500px; }
+.rasi-inti img {
+  width: 8rem;
+  border-radius: 28%;
+  box-shadow: 0 0 0 1px var(--garis), 0 24px 48px -16px rgb(0 0 0 / .45);
+  /* --miring-x dan --miring-y mengikuti posisi kursor */
+  transform: rotateX(var(--miring-x, 0deg)) rotateY(var(--miring-y, 0deg));
+}
+
+.rasi-kartu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: max-content;
+  max-width: 17rem;
+  padding: .75rem 1rem;
+  border-radius: 14px;
+  background: var(--permukaan);
+  box-shadow: 0 0 0 1px var(--garis), 0 12px 32px rgb(0 0 0 / .18);
+  font-size: .8125rem;
+  color: var(--teks-redup);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--gerak);
+}
+.rasi-kartu.tampil { opacity: 1; }
+.rasi-kartu strong { display: block; color: var(--teks); font-size: .9375rem; }
+.rasi-kartu ul { margin-top: .25rem; color: var(--teks); }
+
+.rasi-jeda { position: absolute; right: 0; bottom: 0; z-index: 2; }
 
 #kontak > p { color: var(--teks-redup); }
 .kontak-tautan { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
@@ -345,8 +459,6 @@ details ul { display: grid; gap: .375rem; padding-left: 1.1rem; list-style: disc
   .linimasa > li:not(:last-child)::before { left: 11.25rem; }
   /* Periode pindah ke kolom kiri, tanpa mengubah HTML */
   .linimasa .periode { position: absolute; top: .625rem; left: 0; width: 9rem; }
-
-  .keahlian > div { display: grid; grid-template-columns: 14rem 1fr; }
 }
 
 /* Hormati pengguna yang mematikan animasi di perangkatnya */
