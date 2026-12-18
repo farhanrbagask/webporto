@@ -18,6 +18,8 @@
   --kaca-bayangan: 0 0 0 1px rgb(0 0 0 / .08), 0 2px 8px rgb(0 0 0 / .06);
 
   --radius-gambar: 20px;
+  --tepi: 1.5rem;          /* jarak isi ke tepi layar */
+  --lebar-isi: 65.75rem;   /* 1052px, sama dengan situs lama */
   --gerak: .2s ease;
 }
 
@@ -42,17 +44,23 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
-  margin: 0 auto;
-  /* Kolom sempit membuat baris nyaman dibaca. Di layar yang lebih kecil dari
-     48rem (768px), max-width tidak berpengaruh dan kolom mengikuti layar. */
-  max-width: 48rem;
-  padding: 1.5rem;
+  margin: 0;
   background: var(--latar);
   color: var(--teks);
   font-family: Inter, system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Lebar isi: mengikuti layar di HP, berhenti di --lebar-isi pada layar besar.
+   Hero tidak ikut karena latarnya membentang selebar layar. */
+.kepala,
+.detail,
+.kaki,
+#beranda > section:not(.hero) {
+  width: min(100% - 2 * var(--tepi), var(--lebar-isi));
+  margin-inline: auto;
 }
 
 /* Aturan terpenting untuk gambar responsif: tidak pernah melebihi wadahnya,
@@ -74,7 +82,10 @@ a:not(:hover) { text-decoration: none; }
   border-radius: 6px;
 }
 
-main > section[id] { margin-top: 6rem; scroll-margin-top: 1.5rem; }
+#beranda > section:not(.hero) {
+  margin-top: 6rem;
+  scroll-margin-top: 7rem; /* supaya judul tidak tertutup navbar saat tautan menu diklik */
+}
 
 h2 {
   margin-bottom: 1.5rem;
@@ -117,6 +128,11 @@ h3 { font-size: 1.0625rem; line-height: 1.4; font-weight: 600; }
   font-size: .9375rem;
   font-weight: 500;
 }
+/* Tombol terpenting: warna teks dan latar dibalik */
+.utama { background: var(--teks); color: var(--latar); transition: opacity var(--gerak), scale var(--gerak); }
+.utama:hover { opacity: .85; text-decoration: none; }
+.utama:active { scale: .96; }
+
 .bulat:focus-visible { border-radius: 50%; }
 .tombol:focus-visible { border-radius: 99px; }
 
@@ -151,54 +167,411 @@ h3 { font-size: 1.0625rem; line-height: 1.4; font-weight: 600; }
   position: absolute;
   top: -4rem;
   left: 1.5rem;
-  z-index: 1;
+  z-index: 20;
   padding: .75rem 1rem;
   background: var(--latar);
 }
 .lompat:focus { top: .5rem; }
 
-.kepala { display: flex; align-items: center; justify-content: space-between; }
-.merek img { border-radius: 10px; }
+/* ----- Navbar: kaca cair (liquid glass) -----
+   Lapisan kacanya ada di ::before (blur dan warna) dan ::after (kilau).
+   Kalau efek blur ditaruh langsung di .kepala, panel menu HP di dalamnya
+   tidak bisa memburamkan halaman di belakangnya. */
+.kepala {
+  /* Warna kaca untuk tema terang: putih susu dengan tepi putih terang */
+  --kaca-isi: rgb(255 255 255 / .55);
+  --kaca-tepi: rgb(255 255 255 / .9);
+  --kaca-garis: rgb(0 0 0 / .07);
+  --kaca-bayang: 0 10px 30px rgb(0 0 0 / .08), 0 1px 3px rgb(0 0 0 / .06);
+  position: sticky; /* ikut bergulir sampai menyentuh top, lalu menempel */
+  top: .75rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: .75rem;
+  padding: .375rem .5rem .375rem .625rem;
+  border-radius: 99px;
+}
+[data-tema="gelap"] .kepala {
+  --kaca-isi: rgb(28 28 30 / .5);
+  --kaca-tepi: rgb(255 255 255 / .16);
+  --kaca-garis: rgb(255 255 255 / .08);
+  --kaca-bayang: 0 12px 36px rgb(0 0 0 / .45), 0 1px 3px rgb(0 0 0 / .3);
+}
+.kepala::before,
+.kepala::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.kepala::before {
+  background: var(--kaca-isi);
+  /* saturate membuat warna di balik kaca lebih hidup, seperti kaca iPhone */
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 var(--kaca-tepi),    /* garis cahaya di tepi atas */
+    inset 0 -1px 0 var(--kaca-garis),  /* tepi bawah yang lebih gelap */
+    inset 0 0 0 1px var(--kaca-garis), /* bingkai tipis di sekeliling */
+    var(--kaca-bayang);
+}
+/* Kilau: pantulan cahaya lembut dari kiri atas, memudar ke tengah */
+.kepala::after {
+  background:
+    radial-gradient(120% 180% at 12% -40%, rgb(255 255 255 / .14), transparent 45%),
+    linear-gradient(to bottom, rgb(255 255 255 / .06), transparent 55%);
+}
+/* Logo berbentuk tombol keyboard. Warnanya selalu kebalikan tema:
+   tombol hitam di tema terang, tombol putih di tema gelap. */
+.merek {
+  display: grid;
+  place-items: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 9px;
+  background: var(--teks);
+  /* Bayangan di sisi dalam bawah memberi kesan tombol yang timbul */
+  box-shadow: inset 0 -2px 2px rgb(128 128 128 / .45), 0 1px 2px rgb(0 0 0 / .25);
+  transition: translate var(--gerak);
+}
+.merek:active { translate: 0 1px; }
+.merek:focus-visible { border-radius: 9px; }
+.merek img { width: 1.5rem; filter: invert(1); } /* file aslinya hitam, dibalik menjadi putih */
+[data-tema="gelap"] .merek img { filter: none; }
+.kepala-aksi { display: flex; align-items: center; }
+.kepala .bulat {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  background: none;
+  color: var(--teks-redup);
+  cursor: pointer;
+  transition: background-color var(--gerak), color var(--gerak);
+}
+.kepala .bulat:hover { background: color-mix(in srgb, var(--teks) 8%, transparent); color: var(--teks); }
+.kepala .bulat .ikon { width: 1.125rem; height: 1.125rem; }
+/* GitHub dan LinkedIn baru muncul di layar yang cukup lebar */
+.kepala .sosial,
+.pemisah { display: none; }
+.pemisah { width: 1px; height: 1.25rem; margin-inline: .375rem; background: var(--kaca-garis); }
+
+/* Menu di HP: panel di bawah navbar, dibuka lewat kelas .terbuka (script.js) */
+.menu {
+  position: absolute;
+  top: calc(100% + .5rem);
+  inset-inline: 0;
+  display: none;
+  padding: .5rem;
+  border-radius: 24px;
+  /* Bahan kaca yang sama dengan navbar, sedikit lebih pekat supaya mudah dibaca */
+  background: color-mix(in srgb, var(--kaca-isi), var(--latar) 35%);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--kaca-tepi), inset 0 0 0 1px var(--kaca-garis), var(--kaca-bayang);
+}
+.menu.terbuka { display: grid; }
+.menu a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: 99px;
+  color: var(--teks-redup);
+  font-size: .9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--gerak), background-color var(--gerak);
+}
+.menu a:hover { color: var(--teks); }
+.menu a:focus-visible { border-radius: 99px; outline-offset: -2px; }
+/* Menu aktif cukup ditandai warna teks yang lebih terang, tanpa latar */
+.menu a[aria-current] { color: var(--teks); }
 
 /* Ikon menunjukkan tema tujuan: bulan saat terang, matahari saat gelap */
 .ikon-matahari,
 [data-tema="gelap"] .ikon-bulan { display: none; }
 [data-tema="gelap"] .ikon-matahari { display: block; }
 
-/* Foto menempati kolom kiri setinggi dua baris; nama dan tautan di kanan */
-.profil {
+/* ----- Hero: HP dulu (teks, lalu foto), dua kolom di media query paling bawah ----- */
+.hero {
+  position: relative;
+  overflow-x: clip; /* foto yang membesar saat zoom tidak boleh melebarkan halaman */
+  scroll-margin-top: 7rem;
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: .625rem 1rem;
-  padding-top: 3rem;
+  padding: clamp(2.5rem, 9vw, 5rem) max(var(--tepi), (100% - var(--lebar-isi)) / 2) 0;
 }
-.profil-foto {
-  grid-row: span 2;
+.hero-teks { position: relative; z-index: 3; } /* di atas planet yang lewat di depan foto */
+.hero-nama { display: flex; flex-wrap: wrap; gap: 0 .75rem; color: var(--teks-redup); }
+.hero-nama strong { color: var(--teks); font-weight: 600; }
+.hero h1 {
+  max-width: 11em;
+  margin-top: .75rem;
+  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+/* Teks biasa redup, kata kunci terang: dengan membaca yang terang saja, pengunjung
+   sudah tahu latar belakang, pengalaman, dan bidang yang ditekuni */
+.hero-cerita { display: grid; gap: .75rem; max-width: 35rem; margin-top: 1rem; color: var(--teks-redup); font-size: .9375rem; text-wrap: pretty; }
+.hero-cerita p:first-child { font-size: 1rem; } /* kalimat pembuka sedikit lebih besar */
+.hero-cerita strong { color: var(--teks); font-weight: 600; }
+.hero-tombol { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.75rem; }
+.hero-tautan { display: flex; margin-left: -.75rem; } /* ikonnya sejajar dengan tepi teks saat turun baris di HP */
+.hero-tautan a { color: var(--teks-redup); transition: color var(--gerak); }
+.hero-tautan a:hover { color: var(--teks); }
+
+.foto-profil {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
   align-self: center;
-  width: clamp(5rem, 22vw, 9rem);
-  border-radius: 28%;
+  width: clamp(7rem, 36vw, 11rem);
+  margin-block: 10rem 12rem; /* ruang untuk orbit keahlian di atas dan bawah foto */
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  background: none;
+  cursor: zoom-in;
+  perspective: 700px;
+  transition: opacity .4s;
 }
-.profil h1 {
-  align-self: end;
-  font-size: clamp(1.5rem, 1rem + 3.6vw, 3rem);
-  line-height: 1.05;
-}
-.profil-tautan { display: flex; gap: .5rem; }
+.foto-profil:focus-visible { border-radius: 28px; }
 
-.catatan {
-  grid-column: 1 / -1; /* membentang dari garis kolom pertama sampai terakhir */
-  display: flex;
-  align-items: end;
-  gap: .5rem;
-  padding-left: clamp(2rem, 9vw, 4rem);
-  color: var(--tautan);
-  font: 600 1.625rem/1.1 Caveat, cursive;
+/* --mx dan --my bernilai -1 sampai 1, diisi keahlian.js dari posisi kursor.
+   Foto dimiringkan, bayangannya bergeser ke arah sebaliknya, dan kilaunya
+   mengikuti kursor, sehingga foto terasa seperti benda yang melayang. */
+.foto-bingkai {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  box-shadow:
+    0 0 0 1px var(--garis),
+    calc(var(--mx, 0) * -18px) calc(24px + var(--my, 0) * -14px) 60px -16px rgb(0 0 0 / .5);
+  transform: rotateX(calc(var(--my, 0) * -10deg)) rotateY(calc(var(--mx, 0) * 14deg)) translateZ(0);
 }
-.catatan .ikon { width: 2.5rem; height: 2.5rem; stroke-width: 2.6; }
+.foto-bingkai img { width: 100%; }
+.foto-kilau {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at calc(50% + var(--mx, 0) * 50%) calc(50% + var(--my, 0) * 50%),
+    rgb(255 255 255 / .35), transparent 55%);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
 
-.perkenalan { display: grid; gap: 1rem; margin-top: 2rem; color: var(--teks-redup); }
-.perkenalan strong { color: var(--teks); font-weight: 600; }
-.perkenalan .tombol { margin-top: .5rem; }
+/* ----- Semesta keahlian: letak setiap bintang dihitung keahlian.js ----- */
+.semesta {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  /* Orbit memudar di bawah supaya tidak terpotong tiba-tiba di batas Hero */
+  mask-image: linear-gradient(#000 calc(100% - 3rem), transparent);
+}
+.semesta-garis { position: absolute; width: 100%; height: 100%; pointer-events: none; }
+.semesta ellipse { fill: none; stroke: var(--garis); stroke-width: .75; opacity: .6; }
+.debu { fill: var(--teks-redup); opacity: .5; }
+
+/* Nuansa semesta: pita kabut diagonal yang sangat samar (seperti Bima Sakti) dan
+   cahaya tipis yang mengikuti kursor. Keduanya di belakang orbit dan planet. */
+.semesta { --cahaya: color-mix(in srgb, var(--teks) 10%, transparent); }
+[data-tema="terang"] .semesta { --cahaya: color-mix(in srgb, var(--tautan) 9%, transparent); }
+.semesta::before,
+.semesta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Memudar dari tepi atas Hero, supaya kabut dan cahaya menyatu dengan
+     latar polos di belakang navbar, tanpa garis batas */
+  mask-image: linear-gradient(transparent, #000 7rem);
+}
+.semesta::before {
+  background:
+    /* Kabut tipis di belakang foto, seperti cahaya di tengah orbit */
+    radial-gradient(ellipse 32rem 20rem at var(--pusat-x, 70%) var(--pusat-y, 50%),
+      color-mix(in srgb, var(--teks) 6%, transparent), transparent 70%),
+    linear-gradient(160deg,
+    transparent 22%,
+    color-mix(in srgb, var(--teks) 4%, transparent) 36%,
+    color-mix(in srgb, var(--teks) 7%, transparent) 47%,
+    color-mix(in srgb, var(--teks) 3%, transparent) 60%,
+    transparent 76%);
+}
+.semesta::after {
+  background: radial-gradient(circle 16rem at var(--cahaya-x, 50%) var(--cahaya-y, 50%), var(--cahaya), transparent 70%);
+  opacity: 0;
+  transition: opacity .5s;
+}
+.semesta.disinari::after { opacity: 1; }
+
+/* Bintang: titik sangat kecil, sebagian berkerlip pelan */
+.bintang circle { fill: var(--teks); opacity: .3; }
+[data-tema="terang"] .bintang circle { opacity: .18; }
+.bintang .kelip { animation: kelip-bintang var(--durasi, 5s) ease-in-out var(--tunda, 0s) infinite; }
+@keyframes kelip-bintang {
+  0%, 100% { opacity: .08; }
+  50% { opacity: .6; }
+}
+.dijeda .bintang .kelip { animation-play-state: paused; }
+
+/* Lapisan depan: planet yang sedang melintas di depan foto */
+.semesta-depan { z-index: 2; overflow: hidden; }
+
+/* Planet: satu kelompok keahlian */
+.planet {
+  pointer-events: auto;
+  cursor: zoom-in;
+  outline: none;
+  touch-action: none;            /* menahan jari di planet tidak menggulir halaman */
+  -webkit-touch-callout: none;   /* dan tidak memunculkan menu tekan lama di iPhone */
+  user-select: none;
+  transition: opacity .5s;
+}
+.planet > .inti { fill: var(--permukaan); stroke: var(--garis); transition: stroke .3s; }
+.ikon-planet { fill: none; stroke: var(--teks); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nama-planet { fill: var(--teks-redup); font: 500 12px Inter, system-ui, sans-serif; transition: opacity .3s; }
+.percikan circle { fill: var(--teks-redup); opacity: .45; }
+/* Area tekan: tidak terlihat, tetapi menerima klik di seluruh kelompok */
+.planet > .area { fill: transparent; }
+/* Kerlip: tiap titik menyala dan meredup dengan temponya sendiri (--durasi dan
+   --tunda diisi keahlian.js), supaya kelompoknya terasa hidup. Paling terang tetap
+   memakai warna redup, jadi tidak pernah menyaingi ikon planet. */
+.percikan circle { animation: kerlip var(--durasi, 4s) ease-in-out var(--tunda, 0s) infinite; }
+@keyframes kerlip {
+  0%, 100% { opacity: .2; }
+  50% { opacity: .85; }
+}
+/* Sinar: halo lembut di belakang tiap bulatan skill, berdenyut dengan tempo
+   masing-masing. Warnanya redup supaya tidak menyaingi inti planet. */
+.satelit .sinar {
+  fill: var(--teks-redup);
+  filter: blur(3px);
+  animation: sinar var(--durasi, 4s) ease-in-out var(--tunda, 0s) infinite;
+}
+@keyframes sinar {
+  0%, 100% { opacity: .05; }
+  50% { opacity: .5; }
+}
+/* Kedip biru: satu bulatan skill acak menyala biru dan memancarkan gelombang
+   kecil, bentuknya sama dengan gelombang planet tetapi lebih tipis dan redup */
+.satelit .gema { fill: none; stroke: var(--tautan); stroke-width: .8; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.satelit.berkilau .titik { fill: var(--tautan); }
+.satelit.berkilau .sinar { fill: var(--tautan); animation: sinar-biru 1.8s ease-out; }
+.satelit.berkilau .gema { animation: gema 1.8s ease-out; }
+@keyframes sinar-biru {
+  0%, 100% { opacity: 0; }
+  30% { opacity: .55; }
+}
+@keyframes gema {
+  from { opacity: .5; scale: 1; }
+  to { opacity: 0; scale: 3.2; }
+}
+.difokus :is(.sinar, .gema) { display: none; }
+.dijeda :is(.percikan circle, .sinar) { animation-play-state: paused; }
+.planet .aliran { opacity: 0; } /* lebih spesifik dari .planet line */
+
+/* Disorot kursor atau fokus keyboard: inti planet menyala biru dengan gelombang
+   dan pendarannya, sedangkan garis dan bulatan skill bersinar putih (warna teks)
+   dengan kilau yang mengalir dari inti. Saat ditahan (.difokus), tampilan
+   perbesar yang dipakai. */
+.planet .garis-percikan { stroke-width: .5; opacity: 0; transition: opacity .35s; }
+.planet.disorot:not(.difokus) > .inti {
+  stroke: var(--tautan);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--tautan) 70%, transparent));
+}
+.planet.disorot:not(.difokus) > .cincin { animation: gelombang 1.8s ease-out infinite; }
+.planet.disorot:not(.difokus) .ikon-planet { stroke: var(--tautan); }
+.planet.disorot:not(.difokus) line:not(.garis-percikan) {
+  stroke: var(--teks);
+  stroke-width: 1;
+  opacity: .7;
+  filter: drop-shadow(0 0 2px var(--teks));
+}
+.planet.disorot:not(.difokus) line.aliran {
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 8 60;
+  opacity: 1;
+  animation: alir 1.2s linear infinite;
+}
+@keyframes alir {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -68; } /* satu panjang pola: kilau bergerak dari inti ke luar */
+}
+.planet.disorot:not(.difokus) .garis-percikan { opacity: .2; }
+.planet.disorot:not(.difokus) .percikan circle { fill: var(--teks); animation: none; opacity: .8; }
+.planet.disorot:not(.difokus) .satelit .titik { fill: var(--teks); r: 4px; }
+.planet.disorot:not(.difokus) .satelit .sinar { fill: var(--teks); animation: none; opacity: .7; }
+.planet line { stroke: var(--teks-redup); stroke-width: .6; opacity: .4; }
+.planet:hover > .inti,
+.planet:focus-visible > .inti { stroke: var(--tautan); stroke-width: 1.5; }
+
+/* Satelit: sebelum ditahan hanya titik; saat ditahan menjadi logo berwarna */
+.satelit { pointer-events: none; }
+.satelit .titik { fill: var(--teks-redup); r: 3px; transition: opacity .3s, fill .4s, r .3s; }
+.satelit .wujud { opacity: 0; scale: .3; transition: opacity .35s, scale .45s cubic-bezier(.3, 1.4, .5, 1); }
+.satelit .inti { fill: color-mix(in srgb, var(--merek, var(--tautan)) 12%, var(--latar)); stroke: color-mix(in srgb, var(--merek, var(--tautan)) 45%, transparent); stroke-width: .75; }
+.satelit .logo { fill: var(--merek, var(--tautan)); }
+.satelit .singkatan { font: 700 5.5px Inter, system-ui, sans-serif; }
+.satelit .nama { fill: var(--teks); font: 500 5px Inter, system-ui, sans-serif; }
+/* Warna merek yang menyatu dengan latar diganti warna teks */
+[data-tema="gelap"] .satelit[data-gelap] .logo,
+[data-tema="terang"] .satelit[data-terang] .logo { fill: var(--teks); }
+.satelit.menyala .inti { stroke: var(--merek, var(--tautan)); stroke-width: 1.2; }
+
+
+/* ----- Saat sebuah planet ditahan ----- */
+.diperbesar .planet:not(.difokus) { opacity: .1; }
+.diperbesar .foto-profil { opacity: 0; pointer-events: none; }
+.difokus .nama-planet { opacity: 0; }
+.difokus .satelit { pointer-events: auto; }
+.difokus .satelit .titik { opacity: 0; }
+.difokus .satelit .wujud { opacity: 1; scale: 1; }
+.difokus line:not(.aliran) { opacity: .25; }
+
+/* Planet yang menyala: gelombang memancar dari intinya */
+.planet.menyala > .inti { stroke: var(--tautan); stroke-width: 1.5; }
+.cincin { fill: none; stroke: var(--tautan); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.menyala > .cincin { animation: gelombang 1.8s ease-out infinite; }
+@keyframes gelombang {
+  from { opacity: .7; scale: 1; }
+  to { opacity: 0; scale: 2; }
+}
+.dijeda .cincin { animation: none; }
+
+.semesta-kartu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  width: max-content;
+  max-width: min(17rem, 100% - 1rem);
+  padding: .5rem .75rem;
+  border-radius: 12px;
+  background: var(--permukaan);
+  box-shadow: 0 0 0 1px var(--garis), 0 12px 32px rgb(0 0 0 / .18);
+  color: var(--teks-redup);
+  font-size: .8125rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--gerak);
+}
+.semesta-kartu.tampil { opacity: 1; }
+.semesta-kartu strong { display: block; color: var(--teks); font-weight: 600; }
+.semesta-kartu ul { color: var(--teks); }
+.semesta-jeda { position: absolute; right: var(--tepi); bottom: 0; z-index: 5; }
+
+/* ----- Daftar keahlian ----- */
+.daftar-keahlian { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 2rem 1.5rem; }
+.kelompok h3 { display: flex; align-items: center; gap: .5rem; font-size: .9375rem; }
+.kelompok .ikon { flex: none; color: var(--tautan); }
+.kelompok ul { margin-top: .625rem; color: var(--teks-redup); font-size: .9375rem; line-height: 1.75; }
 
 /* Filter: --x dan --lebar diisi script.js sesuai tombol yang aktif */
 .filter {
@@ -246,17 +619,38 @@ h3 { font-size: 1.0625rem; line-height: 1.4; font-weight: 600; }
 }
 
 .daftar-proyek { display: grid; gap: 3.5rem; }
+.daftar-proyek article { position: relative; }
+.daftar-proyek h3 a { color: inherit; text-decoration: none; }
+/* Area klik tautan judul direntangkan menutupi seluruh kartu */
+.daftar-proyek h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-gambar); }
+.daftar-proyek h3 a:focus-visible { outline: none; }
+.daftar-proyek h3 a:focus-visible::after { outline: 2px solid var(--tautan); outline-offset: 4px; }
+.daftar-proyek .sampul { margin-bottom: 1rem; }
+.daftar-proyek .sampul img { transition: scale .6s ease-out; }
+.daftar-proyek article:hover .sampul img { scale: 1.02; }
+
+/* Bingkai screenshot, dipakai di kartu, halaman detail, dan galeri */
+.sampul {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--garis);
+  border-radius: var(--radius-gambar);
+  background: var(--permukaan); /* terlihat sebentar sebelum gambar termuat */
+}
 /* Ukuran screenshot sedikit berbeda-beda; samakan rasionya supaya rapi */
-.daftar-proyek img { aspect-ratio: 1600 / 756; object-fit: cover; object-position: top; }
+.sampul img { width: 100%; aspect-ratio: 1600 / 756; object-fit: cover; object-position: top; }
+button.sampul { cursor: zoom-in; }
+button.sampul:focus-visible { border-radius: var(--radius-gambar); }
 #tampilkan-semua { margin-top: 3rem; }
-.daftar-proyek img,
 .publikasi img,
 .penghargaan img {
   width: 100%;
   margin-bottom: 1rem;
   border: 1px solid var(--garis);
   border-radius: var(--radius-gambar);
-  background: var(--permukaan); /* terlihat sebentar sebelum gambar termuat */
+  background: var(--permukaan);
 }
 article p { margin-top: .25rem; color: var(--teks-redup); font-size: .9375rem; }
 article p a { display: inline-block; padding-block: .5rem; }
@@ -316,130 +710,111 @@ details > :not(summary) { margin-top: 1rem; color: var(--teks-redup); font-size:
 details > p + p { margin-top: .5rem; }
 details ul { display: grid; gap: .375rem; padding-left: 1.1rem; list-style: disc; }
 
-/* ----- Keahlian: bentuk dasar, dipakai kalau JavaScript tidak berjalan ----- */
-.kelompok { margin-bottom: 1.25rem; }
-.kelompok h3 { display: flex; align-items: center; gap: .5rem; }
-.kelompok ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; color: var(--teks-redup); }
-
-/* ----- Keahlian: rasi bintang. Kelas .hidup dipasang oleh keahlian.js,
-   yang juga menghitung letak setiap titik. ----- */
-.rasi.hidup {
-  position: relative;
-  /* Boleh lebih lebar dari kolom teks, tetapi tetap di tengah layar */
-  width: min(100vw - 3rem, 68rem);
-  left: 50%;
-  translate: -50%;
+/* ----- Halaman detail proyek ----- */
+.detail { padding-top: 2.5rem; }
+.detail :is(h1, p, li) { max-width: 46rem; } /* baris tetap nyaman dibaca */
+.detail > .tombol { gap: .375rem; padding-left: .875rem; }
+.detail h1 {
+  margin-top: 1.5rem;
+  font-size: clamp(1.875rem, 1.4rem + 2.4vw, 2.75rem);
+  line-height: 1.1;
+  outline: none; /* fokus dipindah ke sini hanya untuk pembaca layar */
 }
-.hidup .kelompok { margin: 0; transition: opacity .3s ease; }
-.hidup .kelompok h3,
-.hidup .kelompok li,
-.rasi-inti {
+.detail h2 { margin: 2.5rem 0 .75rem; font-size: 1.375rem; }
+.detail .detail-ringkasan { margin-top: .75rem; font-size: 1.1875rem; }
+.detail > .sampul { margin-top: 2rem; view-transition-name: sampul; }
+.detail-deskripsi { display: grid; gap: 1rem; margin-top: 2rem; }
+.detail-deskripsi p { margin: 0; font-size: 1.0625rem; }
+.detail-fitur { display: grid; gap: .5rem; padding-left: 1.2rem; color: var(--teks-redup); list-style: disc; }
+.detail .detail-teknologi { margin: 0; font-size: 1.0625rem; }
+.detail > .detail-kode { margin-top: 1.25rem; padding-left: 1.25rem; }
+
+/* Galeri geser: scroll-snap membuat gambar berhenti pas di tempatnya.
+   Margin negatif membuatnya menyentuh tepi layar di HP. */
+.galeri {
+  display: flex;
+  gap: 1rem;
+  margin-inline: calc(var(--tepi) * -1);
+  padding: .25rem var(--tepi) 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--tepi);
+  scrollbar-width: thin;
+}
+.galeri li { flex: 0 0 min(80%, 26rem); scroll-snap-align: start; }
+.galeri p { margin-top: .5rem; font-size: .8125rem; }
+.galeri .sampul { border-radius: 14px; }
+
+.detail-berikutnya {
+  display: block;
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--garis);
+  color: var(--teks);
+}
+.detail-berikutnya span { display: block; color: var(--teks-redup); font-size: .9375rem; }
+.detail-berikutnya strong { font-size: 1.1875rem; font-weight: 600; }
+
+/* ----- Penampil gambar ----- */
+.penampil {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: rgb(0 0 0 / .92);
+  color: #fff;
+}
+.penampil::backdrop { background: none; }
+html:has(.penampil[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.penampil-jalur {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  outline: none;
+}
+.penampil-jalur li {
+  display: grid;
+  flex: 0 0 100%;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 4.5rem 1rem 5.5rem;
+  scroll-snap-align: center;
+  scroll-snap-stop: always; /* satu geseran = satu gambar */
+}
+.penampil-jalur img { width: auto; max-height: calc(100dvh - 13rem); border-radius: 10px; }
+.penampil-jalur p { max-width: 40rem; color: #d2d2d7; font-size: .9375rem; text-align: center; }
+.penampil .bulat { border: 0; background: rgb(255 255 255 / .16); color: #fff; cursor: pointer; }
+.penampil .bulat:hover { background: rgb(255 255 255 / .28); }
+.penampil .bulat:disabled { opacity: .3; cursor: default; }
+.penampil :focus-visible { outline-color: #fff; }
+.penampil-kendali {
   position: absolute;
-  top: 0;
-  left: 0;
-  will-change: transform;
-}
-.hidup .kelompok ul { display: block; }
-
-.hidup .kelompok h3 {
-  z-index: 1;
-  flex-direction: column;
-  gap: .25rem;
-  font-size: .875rem;
-  white-space: nowrap;
-  /* Pinggiran sewarna latar, supaya teks tetap terbaca di atas garis */
-  text-shadow: 0 0 3px var(--latar), 0 0 3px var(--latar), 0 0 5px var(--latar), 0 0 5px var(--latar);
-}
-.hidup .kelompok h3 .ikon {
-  width: 3rem;
-  height: 3rem;
-  padding: .8rem;
-  border-radius: 50%;
-  background: var(--permukaan);
-  box-shadow: 0 0 0 1px var(--garis);
-  transition: background-color .3s, color .3s;
-}
-
-.bintang {
+  bottom: 1.5rem;
+  left: 50%;
   display: flex;
   align-items: center;
-  gap: .4rem;
-  min-height: 2.25rem;
-  padding: 0 .75rem 0 .375rem;
-  border: 0;
-  border-radius: 99px;
-  background: var(--latar); /* menutupi garis orbit di belakang teks */
-  color: var(--teks-redup);
-  font: 500 .8125rem/1 Inter, system-ui, sans-serif;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color var(--gerak), color var(--gerak);
+  gap: 1rem;
+  translate: -50%;
 }
-/* Titiknya selalu di sisi yang menghadap pusat kelompok */
-.balik .bintang { flex-direction: row-reverse; padding: 0 .375rem 0 .75rem; }
-.bintang::before {
-  content: "";
-  width: .5rem;
-  height: .5rem;
-  border-radius: 50%;
-  background: currentColor;
-  transition: background-color var(--gerak);
-}
-.bintang:focus-visible { border-radius: 99px; }
+.penampil-nomor { min-width: 3.5rem; text-align: center; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.penampil-tutup { position: absolute; top: 1rem; right: 1rem; }
 
-.rasi-garis { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
-.rasi-garis ellipse { fill: none; stroke: var(--garis); opacity: .55; }
-.rasi-garis line { stroke: var(--garis); transition: stroke .3s; }
-.rasi-garis circle { fill: var(--teks-redup); opacity: .6; }
-
-/* Kelompok yang menyala, lalu satu titik yang sedang dipilih */
-.hidup .kelompok.menyala h3 .ikon { background: var(--tautan); color: var(--latar); }
-.kelompok.menyala .bintang { color: var(--teks); }
-.kelompok.menyala .bintang::before { background: var(--tautan); }
-.rasi-garis line.menyala { stroke: var(--tautan); }
-.kelompok .bintang.terpilih { background: var(--tautan); color: var(--latar); }
-.kelompok .bintang.terpilih::before { background: var(--latar); }
-/* Yang lain baru meredup saat pengunjung sendiri yang memilih */
-.rasi.disentuh .kelompok:not(.menyala) { opacity: .45; }
-
-.rasi-inti { perspective: 500px; }
-.rasi-inti img {
-  width: 8rem;
-  border-radius: 28%;
-  box-shadow: 0 0 0 1px var(--garis), 0 24px 48px -16px rgb(0 0 0 / .45);
-  /* --miring-x dan --miring-y mengikuti posisi kursor */
-  transform: rotateX(var(--miring-x, 0deg)) rotateY(var(--miring-y, 0deg));
-}
-
-.rasi-kartu {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 3;
-  width: max-content;
-  max-width: 17rem;
-  padding: .75rem 1rem;
-  border-radius: 14px;
-  background: var(--permukaan);
-  box-shadow: 0 0 0 1px var(--garis), 0 12px 32px rgb(0 0 0 / .18);
-  font-size: .8125rem;
-  color: var(--teks-redup);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--gerak);
-}
-.rasi-kartu.tampil { opacity: 1; }
-.rasi-kartu strong { display: block; color: var(--teks); font-size: .9375rem; }
-.rasi-kartu ul { margin-top: .25rem; color: var(--teks); }
-
-.rasi-jeda { position: absolute; right: 0; bottom: 0; z-index: 2; }
+/* Perpindahan kartu <-> detail: browser menganimasikan elemen yang bernama sama */
+::view-transition-group(sampul) { animation-duration: .4s; animation-timing-function: cubic-bezier(.3, .8, .3, 1); }
+::view-transition-old(sampul),
+::view-transition-new(sampul) { height: 100%; object-fit: cover; object-position: top; }
 
 #kontak > p { color: var(--teks-redup); }
 .kontak-tautan { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 
 .kaki {
   margin-top: 6rem;
-  padding-top: 1.5rem;
+  padding-block: 1.5rem 2rem;
   border-top: 1px solid var(--garis);
   color: var(--teks-redup);
   font-size: .8125rem;
@@ -451,14 +826,62 @@ details ul { display: grid; gap: .375rem; padding-left: 1.1rem; list-style: disc
    menambahkan penyesuaian saat ruangnya cukup (640px ke atas).
    ===================================================================== */
 @media (min-width: 40rem) {
-  body { padding: 2rem 2.5rem; }
-  .profil { column-gap: 2rem; padding-top: 4rem; }
+  :root { --tepi: 2.5rem; }
 
   .linimasa > li { padding-left: 14rem; }
   .linimasa > li > img { left: 10rem; }
   .linimasa > li:not(:last-child)::before { left: 11.25rem; }
   /* Periode pindah ke kolom kiri, tanpa mengubah HTML */
   .linimasa .periode { position: absolute; top: .625rem; left: 0; width: 9rem; }
+
+  .kepala .sosial { display: inline-grid; }
+  .pemisah { display: block; }
+}
+
+@media (min-width: 60rem) { /* 960px ke atas: laptop dan desktop */
+  /* Menu kembali berjajar di dalam navbar */
+  /* Logo | menu di tengah | tombol, dengan menu benar-benar di tengah navbar */
+  .kepala { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .kepala-aksi { justify-self: end; }
+  .menu,
+  .menu.terbuka {
+    position: static;
+    display: flex;
+    gap: .25rem;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+  }
+  .menu a { min-height: 2.5rem; padding-inline: .875rem; font-size: .875rem; }
+  .kepala .tombol-menu { display: none; }
+
+  .hero {
+    /* Kolom teks | kolom orbit. Kolom orbit boleh melewati batas isi sampai tepi
+       layar; keahlian.js menghitung lintasan planet supaya tetap di dalamnya. */
+    grid-template-columns: clamp(26rem, 36vw, 32rem) minmax(0, 52rem);
+    padding-right: 0;
+    align-items: center;
+    min-height: clamp(40rem, 100svh - 5rem, 52rem);
+    padding-block: 2.5rem;
+  }
+  .hero h1 { font-size: clamp(2.75rem, 3.75vw, 3.375rem); }
+  .hero-cerita { gap: 1rem; margin-top: 1.5rem; font-size: 1rem; line-height: 1.6; }
+  .hero-cerita p:first-child { font-size: 1.125rem; }
+  .hero-tautan { margin-left: 0; }
+  .foto-profil { width: clamp(9.5rem, 15vw, 13.5rem); margin-block: 0; }
+  .semesta-jeda { right: max(var(--tepi), (100% - var(--lebar-isi)) / 2); bottom: 1.5rem; }
+
+  .daftar-keahlian { grid-template-columns: repeat(5, 1fr); }
+}
+
+/* Laptop berlayar pendek: judul dikecilkan supaya tombolnya ikut terlihat */
+@media (min-width: 60rem) and (max-height: 48rem) {
+  .hero h1 { font-size: 2.75rem; }
+  .hero-cerita { gap: .625rem; margin-top: 1rem; font-size: .9375rem; line-height: 1.5; }
+  .hero-cerita p:first-child { font-size: 1rem; }
+  .hero-tombol { margin-top: 1.25rem; }
 }
 
 /* Hormati pengguna yang mematikan animasi di perangkatnya */

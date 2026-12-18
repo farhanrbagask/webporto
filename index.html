@@ -13,12 +13,12 @@
   <meta property="og:url" content="https://farhanrbagask.github.io/webporto/">
 
   <!-- Path relatif (tanpa "/" di depan), karena situsnya berada di /webporto/ -->
-  <link rel="icon" href="assets/img/logo/frb.webp" type="image/webp">
+  <link rel="icon" href="assets/img/logo/ikon-frb.png" type="image/png">
 
-  <!-- Font: Inter untuk semua teks, Caveat hanya untuk catatan tulisan tangan -->
+  <!-- Font: Inter untuk semua teks -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
 
   <!-- Sengaja ditulis langsung di <head>: tema dipasang sebelum halaman digambar,
        sehingga pengguna tema gelap tidak melihat kedipan putih. -->
@@ -34,7 +34,9 @@
   <!-- defer: dijalankan setelah seluruh HTML selesai dibaca, sesuai urutan di sini -->
   <script src="projects.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="ikon-keahlian.js" defer></script>
   <script src="keahlian.js" defer></script>
+  <script src="detail.js" defer></script>
 
   <!-- Data terstruktur: membantu Google mengenali halaman ini sebagai profil seseorang -->
   <script type="application/ld+json">
@@ -56,45 +58,135 @@
   <!-- Tautan pertama untuk pengguna keyboard. Hanya terlihat saat difokus (tekan Tab). -->
   <a class="lompat" href="#isi">Langsung ke isi</a>
 
-  <header class="kepala">
+  <!-- ===== NAVBAR =====
+       Satu <nav> untuk semua ukuran: berjajar di desktop, menjadi menu turun di HP. -->
+  <header class="kepala" id="kepala">
     <a class="merek" href="#">
-      <img src="assets/img/logo/frb.webp" alt="FRB, kembali ke atas" width="40" height="40">
+      <img src="assets/img/logo/frb.webp" alt="FRB Baskara, kembali ke atas" width="180" height="96">
     </a>
-    <button class="kaca bulat" id="tombol-tema" type="button" aria-label="Ganti tema">
-      <svg class="ikon ikon-bulan" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      <svg class="ikon ikon-matahari" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    </button>
+    <nav class="menu" id="menu" aria-label="Navigasi utama">
+      <a href="#hero">Tentang</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#pengalaman">Pengalaman</a>
+      <a href="#penghargaan">Penghargaan</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <div class="kepala-aksi">
+      <a class="bulat sosial" href="https://github.com/farhanrbagask" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.5V22"/></svg></a>
+      <a class="bulat sosial" href="https://www.linkedin.com/in/farhan-rizqullah-bagaskara" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+      <span class="pemisah" aria-hidden="true"></span>
+      <button class="bulat" id="tombol-tema" type="button" aria-label="Ganti tema">
+        <svg class="ikon ikon-bulan" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ikon ikon-matahari" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="bulat tombol-menu" id="tombol-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
   </header>
 
   <main id="isi">
 
-    <!-- ===== PROFIL ===== -->
-    <section class="profil">
-      <img class="profil-foto" src="assets/img/profil.webp" alt="Foto Farhan Rizqullah Bagaskara" width="144" height="144">
-      <h1>Farhan Rizqullah Bagaskara</h1>
-      <ul class="profil-tautan">
-        <li><a href="https://github.com/farhanrbagask" target="_blank" rel="noopener" class="kaca bulat" aria-label="GitHub">
-          <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.5V22"/></svg>
-        </a></li>
-        <li><a href="https://www.linkedin.com/in/farhan-rizqullah-bagaskara" target="_blank" rel="noopener" class="kaca bulat" aria-label="LinkedIn">
-          <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-        </a></li>
-        <li><a href="mailto:farhanbagask@gmail.com" class="kaca bulat" aria-label="Email">
-          <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-        </a></li>
-      </ul>
-      <p class="catatan">
-        <svg class="ikon" viewBox="0 0 48 48" aria-hidden="true"><path d="M44 36C28 42 12 34 12 8M4 17l8-10 9 9"/></svg>
-        halo, salam kenal!
-      </p>
+    <!-- Halaman utama dan halaman detail ada di dokumen yang sama.
+         detail.js menampilkan salah satunya sesuai alamat di browser. -->
+    <div id="beranda">
+
+    <!-- ===== HERO =====
+         #semesta diisi keahlian.js: titik-titik keahlian yang mengelilingi foto. -->
+    <section class="hero" id="hero" aria-label="Tentang saya">
+      <div class="semesta" id="semesta"></div>
+      <!-- Urutannya mengikuti pertanyaan perekrut: siapa, peran apa, apa buktinya, hubungi ke mana -->
+      <div class="hero-teks">
+        <p class="hero-nama"><strong>Farhan Rizqullah Bagaskara</strong> Gresik, Indonesia</p>
+        <h1>Software Developer &amp;&nbsp;Engineer.</h1>
+        <!-- lang="en": halaman ini berbahasa Indonesia, jadi pembaca layar perlu tahu bagian ini bahasa Inggris -->
+        <div class="hero-cerita" lang="en">
+          <p>I’m an <strong>Informatics graduate</strong> from Universitas Muhammadiyah Gresik, with a focus on <strong>Software Engineering</strong> and an interest in <strong>Data Analytics</strong> and <strong>Artificial Intelligence</strong>.</p>
+          <p>My professional experience includes <strong>IT support and infrastructure</strong> at <strong>PT Semen Indonesia Group</strong>, digital marketing and corporate communications at <strong>PT Sinergi Informatika Semen Indonesia (SISI)</strong>, and digital publications, operational reporting, and Android device management at <strong>Satlantas Polres Gresik</strong>.</p>
+        </div>
+        <div class="hero-tombol">
+          <a class="tombol utama" href="#proyek">Lihat proyek</a>
+          <a class="kaca tombol" href="CV.pdf" download>Unduh CV</a>
+          <ul class="hero-tautan">
+            <li><a class="bulat" href="https://github.com/farhanrbagask" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.5V22"/></svg></a></li>
+            <li><a class="bulat" href="https://www.linkedin.com/in/farhan-rizqullah-bagaskara" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+            <li><a class="bulat" href="mailto:farhanbagask@gmail.com" aria-label="Email" title="Email"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+      <button class="foto-profil" id="foto-profil" type="button">
+        <!-- Bingkai yang dimiringkan keahlian.js; kilau = pantulan cahaya yang mengikuti kursor -->
+        <span class="foto-bingkai">
+          <img src="assets/img/profil-besar.webp" alt="Foto Farhan Rizqullah Bagaskara. Perbesar gambar" width="960" height="1200" fetchpriority="high">
+          <span class="foto-kilau"></span>
+        </span>
+      </button>
     </section>
 
-    <section class="perkenalan" aria-label="Perkenalan">
-      <p><strong>Software Engineer</strong> dari <strong>Gresik, Indonesia</strong>.</p>
-      <p>Saya lulusan Teknik Informatika <strong>Universitas Muhammadiyah Gresik</strong> dengan konsentrasi Rekayasa Perangkat Lunak. Saya membangun aplikasi web dari awal sampai jadi, merancang basis data relasional, dan melatih model deep learning untuk riset berbasis data.</p>
-      <p>Saya menikmati proses mengubah masalah yang rumit menjadi perangkat lunak yang bisa terus dikembangkan.</p>
-      <p>Di luar menulis kode, saya pernah menjadi <strong>Ketua Umum Himpunan Mahasiswa Teknik Informatika</strong>. Di sana saya belajar memimpin tim, mengoordinasikan program, dan berkomunikasi dengan banyak pihak.</p>
-      <p><a class="kaca tombol" href="CV.pdf" download>Unduh CV</a></p>
+    <!-- ===== KEAHLIAN =====
+         keahlian.js juga membaca daftar ini untuk membuat titik-titik di Hero.
+         Menambah keahlian: cukup tambah <li>. Proyek yang memakainya dicari otomatis
+         dari "teknologi" di projects.js. Kalau namanya berbeda di sana, tulis slug
+         proyeknya di data-proyek.
+         data-ikon: nama logo di ikon-keahlian.js. Kalau tidak ada di sana,
+         teksnya ditampilkan sebagai singkatan (misalnya API). -->
+    <section id="keahlian">
+      <h2>Keahlian teknis</h2>
+      <div class="daftar-keahlian">
+        <div class="kelompok">
+          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>Frontend</h3>
+          <ul>
+            <li data-proyek="pusaka" data-ikon="html5">HTML dan CSS</li>
+            <li data-proyek="comment-analyzer" data-ikon="javascript">JavaScript</li>
+            <li data-ikon="typescript">TypeScript</li>
+            <li data-ikon="react">React</li>
+          </ul>
+        </div>
+        <div class="kelompok">
+          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>Backend</h3>
+          <ul>
+            <li data-proyek="pusaka" data-ikon="php">PHP</li>
+            <li data-ikon="laravel">Laravel</li>
+            <li data-ikon="express">Express</li>
+            <li data-ikon="fastapi">FastAPI</li>
+            <li data-proyek="comment-analyzer" data-ikon="API">REST API</li>
+            <li data-ikon="mysql">MySQL</li>
+            <li data-ikon="postgresql">PostgreSQL</li>
+          </ul>
+        </div>
+        <div class="kelompok">
+          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/></svg>Analisis data</h3>
+          <ul>
+            <li data-ikon="python">Python</li>
+            <li data-ikon="pandas">Pandas</li>
+            <li data-proyek="cnn-xception" data-ikon="numpy">NumPy</li>
+            <li data-ikon="plt">Matplotlib</li>
+            <li data-ikon="powerbi">Power BI</li>
+            <li data-ikon="microsoftexcel">Excel</li>
+          </ul>
+        </div>
+        <div class="kelompok">
+          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="m6.6 7.2 3.8 3.4M6.6 16.8l3.8-3.4M13.6 10.6l3.8-3.4M13.6 13.4l3.8 3.4"/></svg>Machine learning</h3>
+          <ul>
+            <li data-proyek="cnn-xception" data-ikon="CNN">Deep learning (CNN)</li>
+            <li data-proyek="comment-analyzer" data-ikon="BERT">BERT</li>
+            <li data-proyek="cnn-xception" data-ikon="tensorflow">TensorFlow dan Keras</li>
+            <li data-proyek="comment-analyzer" data-ikon="scikitlearn">Scikit-learn</li>
+            <li data-ikon="opencv">OpenCV</li>
+          </ul>
+        </div>
+        <div class="kelompok">
+          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9L3 18l3 3 5.8-5.8a4.5 4.5 0 0 0 5.9-5.9L15 12l-3-3z"/></svg>Alat kerja</h3>
+          <ul>
+            <li data-ikon="git">Git dan GitHub</li>
+            <li data-proyek="pusaka" data-ikon="visualstudiocode">VS Code</li>
+            <li data-ikon="jupyter">Jupyter Notebook</li>
+            <li data-proyek="pusaka" data-ikon="xampp">XAMPP</li>
+            <li data-ikon="figma">Figma</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <!-- ===== PROYEK =====
@@ -113,11 +205,10 @@
     <template id="templat-kartu">
       <li>
         <article>
-          <img alt="" width="1600" height="756" loading="lazy">
-          <h3></h3>
+          <div class="sampul"><img width="1600" height="756" loading="lazy"></div>
+          <h3><a></a></h3>
           <p class="ringkasan"></p>
           <p class="teknologi"></p>
-          <p class="tautan-kode"><a target="_blank" rel="noopener">Lihat kode di GitHub</a></p>
         </article>
       </li>
     </template>
@@ -237,70 +328,6 @@
       </ol>
     </section>
 
-    <!-- ===== KEAHLIAN =====
-         Tanpa JavaScript, ini tampil sebagai daftar biasa. keahlian.js membacanya
-         lalu menyusunnya menjadi rasi bintang interaktif.
-         Menambah keahlian: cukup tambah <li>. Proyek yang memakainya dicari otomatis
-         dari "teknologi" di projects.js. Kalau namanya berbeda di sana, tulis slug
-         proyeknya di data-proyek. -->
-    <section id="keahlian">
-      <h2>Keahlian teknis</h2>
-      <div class="rasi" id="rasi">
-        <div class="kelompok">
-          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>Frontend</h3>
-          <ul>
-            <li data-proyek="pusaka">HTML dan CSS</li>
-            <li data-proyek="comment-analyzer">JavaScript</li>
-            <li>TypeScript</li>
-            <li>React</li>
-          </ul>
-        </div>
-        <div class="kelompok">
-          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>Backend</h3>
-          <ul>
-            <li data-proyek="pusaka">PHP</li>
-            <li>Laravel</li>
-            <li>Express</li>
-            <li>FastAPI</li>
-            <li data-proyek="comment-analyzer">REST API</li>
-            <li>MySQL</li>
-            <li>PostgreSQL</li>
-          </ul>
-        </div>
-        <div class="kelompok">
-          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/></svg>Analisis data</h3>
-          <ul>
-            <li>Python</li>
-            <li>Pandas</li>
-            <li data-proyek="cnn-xception">NumPy</li>
-            <li>Matplotlib</li>
-            <li>Power BI</li>
-            <li>Excel</li>
-          </ul>
-        </div>
-        <div class="kelompok">
-          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="m6.6 7.2 3.8 3.4M6.6 16.8l3.8-3.4M13.6 10.6l3.8-3.4M13.6 13.4l3.8 3.4"/></svg>Machine learning</h3>
-          <ul>
-            <li data-proyek="cnn-xception">Deep learning (CNN)</li>
-            <li data-proyek="comment-analyzer">BERT</li>
-            <li data-proyek="cnn-xception">TensorFlow dan Keras</li>
-            <li data-proyek="comment-analyzer">Scikit-learn</li>
-            <li>OpenCV</li>
-          </ul>
-        </div>
-        <div class="kelompok">
-          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9L3 18l3 3 5.8-5.8a4.5 4.5 0 0 0 5.9-5.9L15 12l-3-3z"/></svg>Alat kerja</h3>
-          <ul>
-            <li>Git dan GitHub</li>
-            <li data-proyek="pusaka">VS Code</li>
-            <li>Jupyter Notebook</li>
-            <li data-proyek="pusaka">XAMPP</li>
-            <li>Figma</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== PENGHARGAAN ===== -->
     <section id="penghargaan">
       <h2>Penghargaan</h2>
@@ -322,7 +349,41 @@
       </ul>
     </section>
 
+    </div>
+
+    <!-- ===== DETAIL PROYEK ===== Diisi oleh detail.js dari projects.js -->
+    <article class="detail" id="detail" hidden>
+      <a class="kaca tombol" href="#proyek">
+        <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        Semua proyek
+      </a>
+      <h1 tabindex="-1"></h1>
+      <p class="detail-ringkasan"></p>
+      <button class="sampul" type="button"><img width="1600" height="756"></button>
+      <div class="detail-deskripsi"></div>
+      <h2>Yang bisa dilakukan</h2>
+      <ul class="detail-fitur"></ul>
+      <h2>Teknologi</h2>
+      <p class="detail-teknologi"></p>
+      <a class="kaca tombol detail-kode" target="_blank" rel="noopener">Lihat kode di GitHub</a>
+      <h2>Tampilan</h2>
+      <ul class="galeri"></ul>
+      <a class="detail-berikutnya"><span>Proyek berikutnya</span><strong></strong></a>
+    </article>
+
   </main>
+
+  <!-- ===== PENAMPIL GAMBAR =====
+       <dialog> bawaan browser: Esc menutupnya, dan fokus keyboard tetap di dalamnya -->
+  <dialog class="penampil" id="penampil" aria-label="Penampil gambar">
+    <ul class="penampil-jalur" tabindex="-1"></ul>
+    <div class="penampil-kendali">
+      <button class="bulat" type="button" data-aksi="mundur" aria-label="Gambar sebelumnya"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="penampil-nomor" aria-live="polite"></span>
+      <button class="bulat" type="button" data-aksi="maju" aria-label="Gambar berikutnya"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <button class="bulat penampil-tutup" type="button" data-aksi="tutup" aria-label="Tutup"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </dialog>
 
   <footer class="kaki">
     <p>© 2026 Farhan Rizqullah Bagaskara</p>
