@@ -74,6 +74,14 @@ function tandaiMenu() {
 window.addEventListener('scroll', tandaiMenu, { passive: true });
 new ResizeObserver(tandaiMenu).observe(document.body); // tinggi halaman berubah, atau pindah ke detail
 
+// ===== KEAHLIAN TERSEMBUNYI =====
+// Tombol di dasar halaman membuka dan menutup daftar keahlian. aria-expanded
+// memberi tahu pembaca layar keadaannya, dan CSS memakainya untuk animasi.
+const tombolLipat = document.querySelector('.lipat-tombol');
+tombolLipat.addEventListener('click', () => {
+  tombolLipat.setAttribute('aria-expanded', tombolLipat.getAttribute('aria-expanded') !== 'true');
+});
+
 // ===== PROYEK =====
 // Datanya (PROYEK dan KATEGORI) berasal dari projects.js.
 const JUMLAH_AWAL = 3; // sisanya muncul setelah "Tampilkan semua" diklik

@@ -568,6 +568,40 @@ h3 { font-size: 1.0625rem; line-height: 1.4; font-weight: 600; }
 .semesta-jeda { position: absolute; right: var(--tepi); bottom: 0; z-index: 5; }
 
 /* ----- Daftar keahlian ----- */
+/* Daftar keahlian dilipat di dasar halaman: tombolnya kecil dan redup, seperti tautan
+   sekunder di footer. Tinggi isi dianimasikan dengan grid-template-rows 0fr ke 1fr,
+   cara terbaru untuk menganimasikan "tinggi: auto" tanpa JavaScript. */
+#beranda > #keahlian { margin-top: 4rem; }
+.lipat-tombol {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  min-height: 2.75rem;
+  padding: 0 .75rem;
+  margin-left: -.75rem; /* ikonnya sejajar dengan tepi isi halaman */
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--teks-redup);
+  font: inherit;
+  font-size: .9375rem;
+  cursor: pointer;
+  transition: color var(--gerak), background-color var(--gerak);
+}
+.lipat-tombol:hover { color: var(--teks); background: var(--permukaan); }
+.lipat-tombol .ikon { width: 1.125rem; height: 1.125rem; }
+.lipat-tombol .panah { transition: rotate .3s; }
+.lipat-tombol[aria-expanded="true"] .panah { rotate: 180deg; }
+.lipat-isi {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden; /* isi yang tertutup tidak ikut tertangkap keyboard dan pembaca layar */
+  transition: grid-template-rows .4s cubic-bezier(.2, .7, .2, 1), visibility 0s .4s;
+}
+.lipat-isi > div { overflow: hidden; min-height: 0; }
+.lipat-tombol[aria-expanded="true"] + .lipat-isi { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.lipat-isi .daftar-keahlian { padding-top: 1.5rem; }
+
 .daftar-keahlian { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 2rem 1.5rem; }
 .kelompok h3 { display: flex; align-items: center; gap: .5rem; font-size: .9375rem; }
 .kelompok .ikon { flex: none; color: var(--tautan); }
@@ -644,7 +678,6 @@ h3 { font-size: 1.0625rem; line-height: 1.4; font-weight: 600; }
 button.sampul { cursor: zoom-in; }
 button.sampul:focus-visible { border-radius: var(--radius-gambar); }
 #tampilkan-semua { margin-top: 3rem; }
-.publikasi img,
 .penghargaan img {
   width: 100%;
   margin-bottom: 1rem;
@@ -655,6 +688,28 @@ button.sampul:focus-visible { border-radius: var(--radius-gambar); }
 article p { margin-top: .25rem; color: var(--teks-redup); font-size: .9375rem; }
 article p a { display: inline-block; padding-block: .5rem; }
 .teknologi { font-size: .8125rem; }
+
+/* Publikasi: HP bertumpuk (tahun, teks, cover); layar lebar tiga kolom, ditulis di media query bawah */
+.daftar-publikasi > li { padding-block: .75rem; border-top: 1px solid var(--garis); }
+.daftar-publikasi > li:last-child { border-bottom: 1px solid var(--garis); }
+.daftar-publikasi article { display: grid; gap: .5rem; }
+.daftar-publikasi time { color: var(--teks-redup); font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.daftar-publikasi h3 { font-size: 1rem; line-height: 1.35; text-wrap: balance; }
+.daftar-publikasi p { font-size: .875rem; }
+.daftar-publikasi .penulis { color: var(--teks); }
+.daftar-publikasi article p a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -.375rem -.625rem; } /* area sentuh 44px, tanpa menambah tinggi baris */
+.daftar-publikasi .penulis strong { font-weight: 600; }
+.daftar-publikasi abbr { text-decoration: underline dotted var(--teks-redup); text-underline-offset: 3px; cursor: help; }
+.daftar-publikasi img {
+  width: min(100%, 6rem);
+  margin-top: .25rem;
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  background: var(--permukaan);
+  transition: transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s;
+}
+/* Cover membesar sedikit saat disorot, seperti kertas yang diangkat dari meja */
+.daftar-publikasi li:is(:hover, :focus-within) img { transform: scale(1.06) translateY(-4px); box-shadow: 0 16px 36px -12px rgb(0 0 0 / .35); }
 
 /* Linimasa: ditulis untuk HP dulu, diperluas di media query paling bawah */
 .linimasa > li { position: relative; padding: 0 0 2rem 3.5rem; }
@@ -836,6 +891,12 @@ html:has(.penampil[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
   .kepala .sosial { display: inline-grid; }
   .pemisah { display: block; }
+
+  /* Publikasi: tahun | judul dan keterangan | cover */
+  .daftar-publikasi article { grid-template-columns: 4.5rem 1fr 5.5rem; column-gap: 1.5rem; align-items: start; }
+  .daftar-publikasi time { padding-top: 0; font-size: 1.25rem; }
+  .daftar-publikasi h3 { font-size: 1rem; }
+  .daftar-publikasi img { width: 100%; margin-top: 0; }
 }
 
 @media (min-width: 60rem) { /* 960px ke atas: laptop dan desktop */

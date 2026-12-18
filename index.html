@@ -66,7 +66,6 @@
     </a>
     <nav class="menu" id="menu" aria-label="Navigasi utama">
       <a href="#hero">Tentang</a>
-      <a href="#keahlian">Keahlian</a>
       <a href="#proyek">Proyek</a>
       <a href="#pengalaman">Pengalaman</a>
       <a href="#penghargaan">Penghargaan</a>
@@ -124,71 +123,6 @@
       </button>
     </section>
 
-    <!-- ===== KEAHLIAN =====
-         keahlian.js juga membaca daftar ini untuk membuat titik-titik di Hero.
-         Menambah keahlian: cukup tambah <li>. Proyek yang memakainya dicari otomatis
-         dari "teknologi" di projects.js. Kalau namanya berbeda di sana, tulis slug
-         proyeknya di data-proyek.
-         data-ikon: nama logo di ikon-keahlian.js. Kalau tidak ada di sana,
-         teksnya ditampilkan sebagai singkatan (misalnya API). -->
-    <section id="keahlian">
-      <h2>Keahlian teknis</h2>
-      <div class="daftar-keahlian">
-        <div class="kelompok">
-          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>Frontend</h3>
-          <ul>
-            <li data-proyek="pusaka" data-ikon="html5">HTML dan CSS</li>
-            <li data-proyek="comment-analyzer" data-ikon="javascript">JavaScript</li>
-            <li data-ikon="typescript">TypeScript</li>
-            <li data-ikon="react">React</li>
-          </ul>
-        </div>
-        <div class="kelompok">
-          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>Backend</h3>
-          <ul>
-            <li data-proyek="pusaka" data-ikon="php">PHP</li>
-            <li data-ikon="laravel">Laravel</li>
-            <li data-ikon="express">Express</li>
-            <li data-ikon="fastapi">FastAPI</li>
-            <li data-proyek="comment-analyzer" data-ikon="API">REST API</li>
-            <li data-ikon="mysql">MySQL</li>
-            <li data-ikon="postgresql">PostgreSQL</li>
-          </ul>
-        </div>
-        <div class="kelompok">
-          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/></svg>Analisis data</h3>
-          <ul>
-            <li data-ikon="python">Python</li>
-            <li data-ikon="pandas">Pandas</li>
-            <li data-proyek="cnn-xception" data-ikon="numpy">NumPy</li>
-            <li data-ikon="plt">Matplotlib</li>
-            <li data-ikon="powerbi">Power BI</li>
-            <li data-ikon="microsoftexcel">Excel</li>
-          </ul>
-        </div>
-        <div class="kelompok">
-          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="m6.6 7.2 3.8 3.4M6.6 16.8l3.8-3.4M13.6 10.6l3.8-3.4M13.6 13.4l3.8 3.4"/></svg>Machine learning</h3>
-          <ul>
-            <li data-proyek="cnn-xception" data-ikon="CNN">Deep learning (CNN)</li>
-            <li data-proyek="comment-analyzer" data-ikon="BERT">BERT</li>
-            <li data-proyek="cnn-xception" data-ikon="tensorflow">TensorFlow dan Keras</li>
-            <li data-proyek="comment-analyzer" data-ikon="scikitlearn">Scikit-learn</li>
-            <li data-ikon="opencv">OpenCV</li>
-          </ul>
-        </div>
-        <div class="kelompok">
-          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9L3 18l3 3 5.8-5.8a4.5 4.5 0 0 0 5.9-5.9L15 12l-3-3z"/></svg>Alat kerja</h3>
-          <ul>
-            <li data-ikon="git">Git dan GitHub</li>
-            <li data-proyek="pusaka" data-ikon="visualstudiocode">VS Code</li>
-            <li data-ikon="jupyter">Jupyter Notebook</li>
-            <li data-proyek="pusaka" data-ikon="xampp">XAMPP</li>
-            <li data-ikon="figma">Figma</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== PROYEK =====
          Isinya dibuat oleh script.js dari data di projects.js. -->
     <section id="proyek">
@@ -216,12 +150,47 @@
     <!-- ===== PUBLIKASI ===== -->
     <section id="publikasi">
       <h2>Publikasi</h2>
-      <article class="publikasi">
-        <img src="assets/img/publikasi-jati.webp" alt="Halaman pertama artikel di jurnal JATI" width="794" height="596" loading="lazy">
-        <h3>Perancangan Sistem Integrasi Data Pelanggaran Lalu Lintas Berbasis Web dengan Metode Waterfall di Pos Satlantas pada Kawasan Tertib Lalu Lintas Polres Gresik</h3>
-        <p>Farhan Rizqullah Bagaskara dan Umi Chotijah. JATI (Jurnal Mahasiswa Teknik Informatika), Vol. 9 No. 1, Februari 2025.</p>
-        <p><a href="https://garuda.kemdiktisaintek.go.id/documents/detail/4704357" target="_blank" rel="noopener">Baca di Garuda</a></p>
-      </article>
+      <!-- <ol> karena urutannya bermakna (terbaru dulu). <time datetime> membuat tahunnya
+           terbaca mesin, misalnya mesin pencari. -->
+      <ol class="daftar-publikasi">
+        <li>
+          <article>
+            <time datetime="2025-02">2025</time>
+            <div class="isi">
+              <h3>Perancangan Sistem Integrasi Data Pelanggaran Lalu Lintas Berbasis Web dengan Metode Waterfall di Pos Satlantas pada Kawasan Tertib Lalu Lintas Polres Gresik</h3>
+              <p class="penulis"><strong>Farhan Rizqullah Bagaskara</strong> dan Umi Chotijah</p>
+              <p class="jurnal">JATI (Jurnal Mahasiswa Teknik Informatika), Vol. 9 No. 1, Februari 2025</p>
+              <p><a href="https://garuda.kemdiktisaintek.go.id/documents/detail/4704357" target="_blank" rel="noopener">Baca di Garuda</a></p>
+            </div>
+            <img src="assets/img/publikasi-jati.webp" alt="Halaman pertama artikel di jurnal JATI" width="794" height="596" loading="lazy">
+          </article>
+        </li>
+        <li>
+          <article>
+            <time datetime="2024-12">2024</time>
+            <div class="isi">
+              <h3>Digitalisasi UMKM Desa melalui E-Catalog di Kantor Balai Desa Randuagung Gresik</h3>
+              <p class="penulis"><strong>Farhan Rizqullah Bagaskara</strong> <abbr title="Mochammad Hanif Nur Irsyaad dan Ahmad Naufal Syabana">dkk.</abbr></p>
+              <p class="jurnal">Prosiding Seminar Hasil Pengabdian Kepada Masyarakat dan Kuliah Kerja Nyata, Vol. 2 No. 1, Desember 2024</p>
+              <p><a href="https://journal.umg.ac.id/index.php/prosidingkkn/article/view/8922" target="_blank" rel="noopener">Baca artikel</a></p>
+            </div>
+            <img src="assets/img/publikasi-umkm.webp" alt="Halaman pertama artikel di Prosiding KKN Universitas Muhammadiyah Gresik" width="800" height="656" loading="lazy">
+          </article>
+        </li>
+        <li>
+          <article>
+            <time datetime="2024-06">2024</time>
+            <div class="isi">
+              <h3>Klasifikasi Jenis Warna Dokumen Berdasarkan Ruang Warna CMYK Menggunakan Metode K-Means Clustering</h3>
+              <!-- Tautan semua penulis ada di title; teks yang tampil cukup nama pemilik porto -->
+              <p class="penulis"><strong>Farhan Rizqullah Bagaskara</strong> <abbr title="Ilham Teguh Prayudha, Herlando Prayitno, dan Soffiana Agustin">dkk.</abbr></p>
+              <p class="jurnal">Framework: Jurnal Ilmu Komputer dan Informatika, Vol. 2 No. 2, Juni 2024, ISSN 2988-3229</p>
+              <p><a href="https://ejournal.um-sorong.ac.id/index.php/jiki/article/view/3446" target="_blank" rel="noopener">Baca artikel</a></p>
+            </div>
+            <img src="assets/img/publikasi-kmeans.webp" alt="Halaman pertama artikel di jurnal Framework" width="800" height="665" loading="lazy">
+          </article>
+        </li>
+      </ol>
     </section>
 
     <!-- ===== PENGALAMAN =====
@@ -347,6 +316,79 @@
         <li><a class="kaca tombol" href="mailto:farhanbagask@gmail.com">farhanbagask@gmail.com</a></li>
         <li><a class="kaca tombol" href="https://www.linkedin.com/in/farhan-rizqullah-bagaskara" target="_blank" rel="noopener">LinkedIn</a></li>
       </ul>
+    </section>
+
+    <!-- ===== KEAHLIAN (tersembunyi di dasar halaman) =====
+         Daftar ini dilipat: tombolnya kecil dan redup, isinya terbuka saat diklik (script.js).
+         Tetap ada di HTML meski tertutup, jadi keahlian.js tetap bisa membacanya.
+         keahlian.js juga membaca daftar ini untuk membuat titik-titik di Hero.
+         Menambah keahlian: cukup tambah <li>. Proyek yang memakainya dicari otomatis
+         dari "teknologi" di projects.js. Kalau namanya berbeda di sana, tulis slug
+         proyeknya di data-proyek.
+         data-ikon: nama logo di ikon-keahlian.js. Kalau tidak ada di sana,
+         teksnya ditampilkan sebagai singkatan (misalnya API). -->
+    <section id="keahlian" class="lipat">
+      <button class="lipat-tombol" type="button" aria-expanded="false" aria-controls="isi-keahlian">
+        <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9L3 18l3 3 5.8-5.8a4.5 4.5 0 0 0 5.9-5.9L15 12l-3-3z"/></svg>
+        <span>Keahlian teknis</span>
+        <svg class="ikon panah" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="lipat-isi" id="isi-keahlian"><div>
+      <div class="daftar-keahlian">
+        <div class="kelompok">
+          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>Frontend</h3>
+          <ul>
+            <li data-proyek="pusaka" data-ikon="html5">HTML dan CSS</li>
+            <li data-proyek="comment-analyzer" data-ikon="javascript">JavaScript</li>
+            <li data-ikon="typescript">TypeScript</li>
+            <li data-ikon="react">React</li>
+          </ul>
+        </div>
+        <div class="kelompok">
+          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>Backend</h3>
+          <ul>
+            <li data-proyek="pusaka" data-ikon="php">PHP</li>
+            <li data-ikon="laravel">Laravel</li>
+            <li data-ikon="express">Express</li>
+            <li data-ikon="fastapi">FastAPI</li>
+            <li data-proyek="comment-analyzer" data-ikon="API">REST API</li>
+            <li data-ikon="mysql">MySQL</li>
+            <li data-ikon="postgresql">PostgreSQL</li>
+          </ul>
+        </div>
+        <div class="kelompok">
+          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/></svg>Analisis data</h3>
+          <ul>
+            <li data-ikon="python">Python</li>
+            <li data-ikon="pandas">Pandas</li>
+            <li data-proyek="cnn-xception" data-ikon="numpy">NumPy</li>
+            <li data-ikon="plt">Matplotlib</li>
+            <li data-ikon="powerbi">Power BI</li>
+            <li data-ikon="microsoftexcel">Excel</li>
+          </ul>
+        </div>
+        <div class="kelompok">
+          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="m6.6 7.2 3.8 3.4M6.6 16.8l3.8-3.4M13.6 10.6l3.8-3.4M13.6 13.4l3.8 3.4"/></svg>Machine learning</h3>
+          <ul>
+            <li data-proyek="cnn-xception" data-ikon="CNN">Deep learning (CNN)</li>
+            <li data-proyek="comment-analyzer" data-ikon="BERT">BERT</li>
+            <li data-proyek="cnn-xception" data-ikon="tensorflow">TensorFlow dan Keras</li>
+            <li data-proyek="comment-analyzer" data-ikon="scikitlearn">Scikit-learn</li>
+            <li data-ikon="opencv">OpenCV</li>
+          </ul>
+        </div>
+        <div class="kelompok">
+          <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9L3 18l3 3 5.8-5.8a4.5 4.5 0 0 0 5.9-5.9L15 12l-3-3z"/></svg>Alat kerja</h3>
+          <ul>
+            <li data-ikon="git">Git dan GitHub</li>
+            <li data-proyek="pusaka" data-ikon="visualstudiocode">VS Code</li>
+            <li data-ikon="jupyter">Jupyter Notebook</li>
+            <li data-proyek="pusaka" data-ikon="xampp">XAMPP</li>
+            <li data-ikon="figma">Figma</li>
+          </ul>
+        </div>
+      </div>
+      </div></div>
     </section>
 
     </div>
