@@ -711,25 +711,100 @@ article p a { display: inline-block; padding-block: .5rem; }
 /* Cover membesar sedikit saat disorot, seperti kertas yang diangkat dari meja */
 .daftar-publikasi li:is(:hover, :focus-within) img { transform: scale(1.06) translateY(-4px); box-shadow: 0 16px 36px -12px rgb(0 0 0 / .35); }
 
-/* Linimasa: ditulis untuk HP dulu, diperluas di media query paling bawah */
+/* Linimasa bernuansa tata surya: logo adalah planet, garis penghubungnya jalur cahaya
+   yang menyala sepanjang gulir (--isi 0 sampai 1, diisi script.js), dan tiap planet
+   punya cincin orbit dengan satu bulan kecil. Ditulis untuk HP dulu. */
+.linimasa { position: relative; }
+.linimasa::before { /* bintang-bintang kecil di sekitar jalur */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, var(--teks-redup) 0 1px, transparent 1.5px) 3% 14% / 3px 3px no-repeat,
+    radial-gradient(circle, var(--teks-redup) 0 1px, transparent 1.5px) 9% 38% / 3px 3px no-repeat,
+    radial-gradient(circle, var(--teks-redup) 0 1px, transparent 1.5px) 1% 61% / 3px 3px no-repeat,
+    radial-gradient(circle, var(--teks-redup) 0 1px, transparent 1.5px) 7% 83% / 3px 3px no-repeat,
+    radial-gradient(circle, var(--teks-redup) 0 1px, transparent 1.5px) 96% 24% / 3px 3px no-repeat,
+    radial-gradient(circle, var(--teks-redup) 0 1px, transparent 1.5px) 88% 70% / 3px 3px no-repeat;
+  animation: kelip-bintang 6s ease-in-out infinite;
+}
 .linimasa > li { position: relative; padding: 0 0 2rem 3.5rem; }
 .linimasa > li:last-child { padding-bottom: 0; }
 .linimasa > li > img {
   position: absolute;
   top: 0;
   left: 0;
+  z-index: 1;
   width: 2.5rem;
   border-radius: 50%;
+  background: var(--latar);
   box-shadow: 0 0 0 1px var(--garis);
+  transition: scale .4s cubic-bezier(.3, 1.4, .5, 1), box-shadow .35s;
 }
-.linimasa > li:not(:last-child)::before { /* garis penghubung antarlogo */
+.linimasa > li:not(:last-child)::after { /* jalur cahaya: abu-abu, terisi biru sampai titik gulir */
   content: "";
   position: absolute;
   top: 2.5rem;
   bottom: 0;
   left: 1.25rem;
   width: 1px;
-  background: var(--garis);
+  background:
+    linear-gradient(var(--tautan), var(--tautan)) top / 100% calc(var(--isi, 0) * 100%) no-repeat,
+    var(--garis);
+}
+/* Cincin orbit dengan satu bulan; berputar dengan tempo berbeda untuk tiap planet */
+.orbit {
+  position: absolute;
+  top: -.5rem;
+  left: -.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid var(--garis);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: putar 16s linear infinite;
+  transition: border-color .35s, scale .4s cubic-bezier(.3, 1.4, .5, 1);
+}
+.orbit::after {
+  content: "";
+  position: absolute;
+  top: -2.5px;
+  left: calc(50% - 2.5px);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--teks-redup);
+  transition: background-color .35s, box-shadow .35s;
+}
+.linimasa > li:nth-child(2) .orbit { animation-duration: 22s; animation-direction: reverse; }
+.linimasa > li:nth-child(3) .orbit { animation-duration: 12s; }
+@keyframes putar { to { rotate: 360deg; } }
+
+/* Planet yang sudah dilewati gulir: bingkai dan bulannya biru tipis */
+.linimasa > li.tercapai > img { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--tautan) 65%, var(--garis)); }
+.linimasa > li.tercapai .orbit { border-color: color-mix(in srgb, var(--tautan) 40%, var(--garis)); }
+.linimasa > li.tercapai .orbit::after { background: var(--tautan); }
+/* Disorot atau difokus keyboard: sama seperti planet keahlian di Hero, sedikit
+   membesar, menyala biru, dan bulannya bercahaya */
+.linimasa > li:is(:hover, :focus-within) > img {
+  scale: 1.15;
+  box-shadow: 0 0 0 2px var(--tautan), 0 0 18px color-mix(in srgb, var(--tautan) 55%, transparent);
+}
+.linimasa > li:is(:hover, :focus-within) .orbit { scale: 1.15; border-color: var(--tautan); }
+.linimasa > li:is(:hover, :focus-within) .orbit::after { background: var(--tautan); box-shadow: 0 0 8px var(--tautan); }
+/* Pekerjaan saat ini: gelombang memancar dari planetnya, seperti planet yang menyala di Hero */
+.linimasa > li.sekarang::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--tautan);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: gelombang 2.4s ease-out infinite;
 }
 
 summary {
@@ -758,7 +833,7 @@ summary::after { /* panah dari dua sisi kotak yang diputar 45 derajat */
   rotate: 45deg;
   transition: rotate var(--gerak);
 }
-details[open] > summary::after { rotate: 225deg; }
+details[open]:not([data-buka="false"]) > summary::after { rotate: 225deg; }
 .periode { color: var(--teks-redup); font-size: .8125rem; }
 
 details > :not(summary) { margin-top: 1rem; color: var(--teks-redup); font-size: .9375rem; }
@@ -884,8 +959,10 @@ html:has(.penampil[open]) { overflow: hidden; scrollbar-gutter: stable; }
   :root { --tepi: 2.5rem; }
 
   .linimasa > li { padding-left: 14rem; }
-  .linimasa > li > img { left: 10rem; }
-  .linimasa > li:not(:last-child)::before { left: 11.25rem; }
+  .linimasa > li > img,
+  .linimasa > li.sekarang::before { left: 10rem; }
+  .linimasa > li > .orbit { left: 9.5rem; }
+  .linimasa > li:not(:last-child)::after { left: 11.25rem; }
   /* Periode pindah ke kolom kiri, tanpa mengubah HTML */
   .linimasa .periode { position: absolute; top: .625rem; left: 0; width: 9rem; }
 
@@ -937,6 +1014,9 @@ html:has(.penampil[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .daftar-keahlian { grid-template-columns: repeat(5, 1fr); }
 }
 
+/* Bagian pertama setelah Hero lebih dekat: Hero sudah punya ruang di bawah orbitnya */
+#beranda > #hero + section { margin-top: 3rem; }
+
 /* Laptop berlayar pendek: judul dikecilkan supaya tombolnya ikut terlihat */
 @media (min-width: 60rem) and (max-height: 48rem) {
   .hero h1 { font-size: 2.75rem; }
@@ -951,7 +1031,5 @@ html:has(.penampil[open]) { overflow: hidden; scrollbar-gutter: stable; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { transition: none !important; }
+  .orbit, .linimasa::before, .linimasa > li.sekarang::before { animation: none; }
 }
-/* Bagian pertama setelah Hero lebih dekat: Hero sudah punya ruang di bawah orbitnya */
-#beranda > #hero + section { margin-top: 3rem; }
-

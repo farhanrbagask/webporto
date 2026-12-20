@@ -74,6 +74,58 @@ function tandaiMenu() {
 window.addEventListener('scroll', tandaiMenu, { passive: true });
 new ResizeObserver(tandaiMenu).observe(document.body); // tinggi halaman berubah, atau pindah ke detail
 
+// ===== PENGALAMAN: JALUR CAHAYA DAN BUKA-TUTUP =====
+const langkah = [...document.querySelectorAll('.linimasa > li')];
+const kurangGerak = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Jalur menyala dari atas sampai garis 60% tinggi layar. --isi (0 sampai 1) dibaca CSS;
+// .tercapai ditandai pada planet yang sudah dilewati garis itu.
+function nyalakanJalur() {
+  const garis = innerHeight * 0.6;
+  for (const li of langkah) {
+    const { top, height } = li.getBoundingClientRect();
+    const isi = Math.min(1, Math.max(0, (garis - (top + 40)) / (height - 40)));
+    li.style.setProperty('--isi', isi.toFixed(3));
+    li.classList.toggle('tercapai', garis > top + 20);
+  }
+}
+window.addEventListener('scroll', nyalakanJalur, { passive: true });
+new ResizeObserver(nyalakanJalur).observe(document.body);
+
+// <details> membuka dan menutup seketika. Agar tingginya beranimasi, kliknya
+// dicegat: tinggi akhir diukur, lalu tingginya digeser dengan Web Animations API.
+for (const d of document.querySelectorAll('.linimasa details')) {
+  const ringkasan = d.querySelector('summary');
+  let gerak = null;
+  let tujuan = d.open; // true = sedang atau akan terbuka
+  d.dataset.buka = d.open;
+
+  ringkasan.addEventListener('click', (e) => {
+    e.preventDefault();
+    tujuan = !tujuan;
+    d.dataset.buka = tujuan;
+    if (kurangGerak) { d.open = tujuan; return; }
+
+    const awal = d.offsetHeight; // tinggi saat ini, juga di tengah animasi lain
+    gerak?.cancel();
+    d.open = true; // ukur tinggi terbuka, lalu tutup lagi untuk mengukur tinggi tertutup
+    const terbuka = d.offsetHeight;
+    d.open = false;
+    const tertutup = d.offsetHeight;
+    d.open = true;
+    d.style.overflow = 'hidden';
+    gerak = d.animate(
+      { height: [`${awal}px`, `${tujuan ? terbuka : tertutup}px`] },
+      { duration: 350, easing: 'cubic-bezier(.2, .7, .2, 1)' },
+    );
+    gerak.onfinish = () => {
+      d.open = tujuan;
+      d.style.overflow = '';
+      gerak = null;
+    };
+  });
+}
+
 // ===== KEAHLIAN TERSEMBUNYI =====
 // Tombol di dasar halaman membuka dan menutup daftar keahlian. aria-expanded
 // memberi tahu pembaca layar keadaannya, dan CSS memakainya untuk animasi.
