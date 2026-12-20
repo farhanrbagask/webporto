@@ -252,6 +252,7 @@
       // Di layar lebar orbitnya dibuat lebih pipih supaya tetap terasa mendatar
       tinggiFoto / 2 + radius + (layarLebar ? 14 : 30),
       tengah.y - radius - 30, // jangan sampai terpotong di atas Hero
+      tinggiHero - tengah.y - radius - 34, // dan tidak di bawah Hero
     );
     jalur.rx = orbitPlanet.rx;
     jalur.ry = orbitPlanet.ry;

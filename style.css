@@ -924,7 +924,7 @@ html:has(.penampil[open]) { overflow: hidden; scrollbar-gutter: stable; }
     grid-template-columns: clamp(26rem, 36vw, 32rem) minmax(0, 52rem);
     padding-right: 0;
     align-items: center;
-    min-height: clamp(40rem, 100svh - 5rem, 52rem);
+    min-height: clamp(38rem, 100svh - 9rem, 46rem);
     padding-block: 2.5rem;
   }
   .hero h1 { font-size: clamp(2.75rem, 3.75vw, 3.375rem); }
@@ -952,3 +952,6 @@ html:has(.penampil[open]) { overflow: hidden; scrollbar-gutter: stable; }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { transition: none !important; }
 }
+/* Bagian pertama setelah Hero lebih dekat: Hero sudah punya ruang di bawah orbitnya */
+#beranda > #hero + section { margin-top: 3rem; }
+
