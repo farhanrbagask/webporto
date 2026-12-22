@@ -61,6 +61,15 @@ function bukaPenampil(daftar, mulai = 0) {
 
 jalur.addEventListener('scroll', perbaruiKendali, { passive: true });
 
+// Foto penghargaan di halaman utama memakai penampil yang sama
+for (const tombol of document.querySelectorAll('.penghargaan-foto')) {
+  tombol.addEventListener('click', () => {
+    const gambar = tombol.querySelector('img');
+    const judul = tombol.closest('.penghargaan').querySelector('h3').textContent;
+    bukaPenampil([{ src: gambar.currentSrc || gambar.src, keterangan: judul }]);
+  });
+}
+
 penampil.addEventListener('click', (e) => {
   const aksi = e.target.closest('button')?.dataset.aksi;
   if (aksi === 'mundur') geserKe(gambarSekarang() - 1);

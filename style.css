@@ -678,13 +678,25 @@ h3 { font-size: 1.0625rem; line-height: 1.4; font-weight: 600; }
 button.sampul { cursor: zoom-in; }
 button.sampul:focus-visible { border-radius: var(--radius-gambar); }
 #tampilkan-semua { margin-top: 3rem; }
-.penghargaan img {
-  width: 100%;
-  margin-bottom: 1rem;
+/* Penghargaan: foto dan keterangan berdampingan, tanpa hiasan. HP bertumpuk;
+   layar lebar dua kolom (media query bawah). Penekanan cukup dari foto dan tipografi. */
+.penghargaan { display: grid; gap: 1.25rem; }
+.penghargaan-foto {
+  display: block;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid var(--garis);
   border-radius: var(--radius-gambar);
   background: var(--permukaan);
+  cursor: zoom-in;
 }
+.penghargaan-foto:focus-visible { border-radius: var(--radius-gambar); }
+.penghargaan-foto img { width: 100%; transition: scale .6s ease-out; }
+.penghargaan-foto:hover img { scale: 1.02; }
+.pemberi { display: flex; align-items: center; gap: .5rem; color: var(--teks-redup); font-size: .875rem; }
+.pemberi img { width: 1.25rem; height: 1.25rem; border-radius: 50%; box-shadow: 0 0 0 1px var(--garis); }
+.penghargaan h3 { margin-top: .5rem; font-size: 1.25rem; line-height: 1.3; text-wrap: balance; }
+.penghargaan h3 + p { margin-top: .5rem; }
 article p { margin-top: .25rem; color: var(--teks-redup); font-size: .9375rem; }
 article p a { display: inline-block; padding-block: .5rem; }
 .teknologi { font-size: .8125rem; }
@@ -968,6 +980,9 @@ html:has(.penampil[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
   .kepala .sosial { display: inline-grid; }
   .pemisah { display: block; }
+
+  /* Penghargaan: foto | keterangan, rata tengah */
+  .penghargaan { grid-template-columns: 1.4fr 1fr; gap: 2.5rem; align-items: center; }
 
   /* Publikasi: tahun | judul dan keterangan | cover */
   .daftar-publikasi article { grid-template-columns: 4.5rem 1fr 5.5rem; column-gap: 1.5rem; align-items: start; }

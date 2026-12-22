@@ -305,11 +305,22 @@
     <!-- ===== PENGHARGAAN ===== -->
     <section id="penghargaan">
       <h2>Penghargaan</h2>
-      <article class="penghargaan">
-        <img src="assets/img/penghargaan-ketupat.webp" alt="Penyerahan piagam penghargaan oleh perwira Polres Gresik" width="1600" height="900" loading="lazy">
-        <h3>Penghargaan dedikasi dalam Operasi Ketupat Semeru 2026</h3>
-        <p>Diberikan oleh Polres Gresik atas bantuan kepada personel Satlantas selama pengamanan Idulfitri: pengelolaan lalu lintas, penyebaran informasi kepada masyarakat, dan kegiatan operasional.</p>
-      </article>
+      <!-- Kartu sorotan. Penghargaan baru: salin satu <li> utuh lalu ganti isinya.
+           Foto berupa tombol: diklik, detail.js membukanya di penampil gambar. -->
+      <ul class="daftar-penghargaan">
+        <li>
+          <article class="penghargaan">
+            <button class="penghargaan-foto" type="button" aria-label="Perbesar foto penyerahan penghargaan">
+              <img src="assets/img/penghargaan-ketupat.webp" alt="Penyerahan piagam penghargaan oleh perwira Polres Gresik" width="1600" height="900" loading="lazy">
+            </button>
+            <div class="penghargaan-isi">
+              <p class="pemberi"><img src="assets/img/logo/satlantas.webp" alt="" width="40" height="40">Polres Gresik <span>·</span> <time datetime="2026">2026</time></p>
+              <h3>Penghargaan dedikasi dalam Operasi Ketupat Semeru 2026</h3>
+              <p>Diberikan atas bantuan kepada personel Satlantas selama pengamanan Idulfitri: pengelolaan lalu lintas, penyebaran informasi kepada masyarakat, dan kegiatan operasional.</p>
+            </div>
+          </article>
+        </li>
+      </ul>
     </section>
 
     <!-- ===== KONTAK ===== -->
